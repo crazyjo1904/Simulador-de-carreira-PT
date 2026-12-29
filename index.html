@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do pelado ao topo</title>
+<style>
+:root{--relva:#1f5c3a;--cal:#fff;--fundo:#eef3ec;--tinta:#14261b;--cartao:#fff;--amarelo:#ffd23f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fundo:#102017;--tinta:#e8f1e9;--cartao:#192e21}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:17px/1.45 system-ui,sans-serif}
+header{background:repeating-linear-gradient(90deg,var(--relva) 0 40px,#246a43 40px 80px);color:var(--cal);padding:20px 16px;border-bottom:4px solid var(--cal)}
+h1{margin:0;font:800 30px/1 "Arial Narrow",system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+.c{background:var(--cartao);border:2px solid var(--relva);border-radius:6px;padding:12px;margin-bottom:12px}
+button,select,input{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin-top:8px;border-radius:6px;border:2px solid var(--relva);background:var(--cartao);color:var(--tinta)}
+button{cursor:pointer;font-weight:700}
+button.p{background:var(--amarelo);color:#14261b;border-color:var(--amarelo)}
+button{text-align:center}.g{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+</style>
+</head>
+<body>
+<header><h1>Do pelado ao topo</h1></header>
+<main id="m"></main>
+<script>
+const AF={
+"Algarve":"Silves FC,Esperança de Lagos,Louletano,Imortal",
+"Angra do Heroísmo":"SC Lusitânia,SC Angrense,SC Praiense",
+"Aveiro":"Recreio de Águeda,Anadia FC,Estarreja,Ovarense",
+"Beja":"Mineiro Aljustrelense,Despertar,Moura AC,FC Castrense",
+"Braga":"Merelinense,Vieira SC,GD Prado,Santa Maria FC",
+"Bragança":"GD Bragança,SC Mirandela,Mogadourense,GD Argozelo",
+"Castelo Branco":"Benfica e Castelo Branco,Sertanense,CD Alcains,Vitória de Sernache",
+"Coimbra":"União de Coimbra,Tourizense,Nogueirense,Naval 1893",
+"Évora":"Juventude de Évora,Lusitano de Évora,Redondense,Estrela de Vendas Novas",
+"Guarda":"Guarda Desportiva,CD Gouveia,Fornos de Algodres,GD Trancoso",
+"Horta":"Fayal SC,Angústias AC,FC Flamengos",
+"Leiria":"AC Marinhense,GD Peniche,Caldas SC,SC Pombal",
+"Lisboa":"Sacavenense,GS Loures,AD Oeiras,Olivais e Moscavide",
+"Madeira":"AD Camacha,CF Ribeira Brava,AD Machico",
+"Ponta Delgada":"Operário,Águia dos Arrifes,Vitória do Pico da Pedra",
+"Portalegre":"O Elvas,Eléctrico de Ponte de Sor,Gavionenses",
+"Porto":"Leça FC,SC Rio Tinto,AD Lousada,Pedrouços AC",
+"Santarém":"União de Santarém,Fazendense,Coruchense,GD Mação",
+"Setúbal":"Estrela de Santo André,União de Santiago,JD Melidense,Vasco da Gama de Sines,FC Barreirense,Os Pelezinhos,GD Alfarim,O Grandolense,GD Lagameças",
+"Viana do Castelo":"SC Valenciano,AD Os Limianos,AD Ponte da Barca,CD Cerveira",
+"Vila Real":"SC Régua,CDC Montalegre,Vilar de Perdizes,Pedras Salgadas",
+"Viseu":"Lusitano de Vildemoinhos,Mortágua FC,Castro Daire,Penalva do Castelo"};
+const NIV=["Distrital","Campeonato de Portugal","Liga 3","Liga 2","I Liga","Estrangeiro"],MIN=[0,40,50,60,70,82];
+const SAL=[3000,12000,30000,90000,500000,4000000];
+const GRANDES=["Benfica","FC Porto","Sporting","SC Braga","Vitória de Guimarães","Famalicão","Rio Ave"];
+const PERTO=["Estrela de Santo André","União de Santiago","Vasco da Gama de Sines","JD Melidense"];
+const comeca=x=>[x,...PERTO.filter(c=>c!=x)];
+const ZONAS={"Vila Nova de Santo André":comeca(PERTO[0]),"Santiago do Cacém":comeca(PERTO[1]),"Sines":comeca(PERTO[2]),"Melides":comeca(PERTO[3]),"Grândola":["O Grandolense","JD Melidense"],"Barreiro":["FC Barreirense"],"Setúbal":["Os Pelezinhos"],"Alfarim":["GD Alfarim"],"Lagameças":["GD Lagameças"]};
+const LOJA={Chuteiras:[["Básicas",30],["Profissionais",250]],Roupa:[["Fato de treino",60],["Roupa de marca",1500]],"Telemóveis":[["Simples",100],["Topo de gama",1400]],Motas:[["Scooter",3000],["Desportiva",18000]],Carros:[["Utilitário",18000],["Desportivo",150000],["Superdesportivo",900000]],Casa:[["Apartamento",180000],["Vivenda",650000],["Mansão",5000000]],Barcos:[["Lancha",60000],["Iate",4000000]],"Aviões":[["Avioneta",400000],["Jato privado",20000000]]};
+const PUB=["Café da Vila","Talho Central","Água Serrana","Bolt Sport","Nova Telecom","Aurum Relógios"];
+const K="pelado2",m=document.getElementById("m");let s=null;
+try{s=JSON.parse(localStorage.getItem(K))}catch(e){}
+const r=n=>Math.floor(Math.random()*n),$=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const eur=n=>n.toLocaleString("pt-PT")+" €";
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const go=()=>{save();ver()};
+const btn=(t,f,p)=>{const b=document.createElement("button");b.textContent=t;if(p)b.className="p";b.onclick=f;m.append(b)};
+const card=x=>m.insertAdjacentHTML("beforeend",`<div class="c">${x}</div>`);
+const escalao=a=>a<7?"Petizes":a<9?"Traquinas":a<11?"Benjamins":a<13?"Infantis":a<15?"Iniciados":a<17?"Juvenis":a<19?"Juniores":"Seniores";
+const fut=a=>a<10?5:a<12?7:a<13?9:11;
+const altura=()=>s.idade>=18?s.alt:Math.round(115+(s.alt-115)*(s.idade-6)/12);
+const opts=a=>a.map(x=>`<option>${x}</option>`).join("");
+
+function inicio(){
+ m.innerHTML=`<div class="c"><label>Nome<input id="n" maxlength="24"></label>
+ <label>Posição<select id="p">${opts(["Avançado","Médio","Defesa","Guarda-redes"])}</select></label>
+ <label>Altura em adulto (cm)<input id="h" type="number" min="155" max="205" value="178"></label>
+ <label>Associação<select id="a">${opts(Object.keys(AF))}</select></label>
+ <label id="lz">Onde vives<select id="z">${opts(Object.keys(ZONAS))}</select></label>
+ <label>Clube<select id="c"></select></label></div>`;
+ const a=$("a"),z=$("z"),c=$("c");
+ const f=()=>{const st=a.value=="Setúbal";$("lz").hidden=!st;c.innerHTML=opts(st?ZONAS[z.value]:AF[a.value].split(","))};
+ a.value="Setúbal";a.onchange=z.onchange=f;f();
+ btn("Começar aos 6 anos",()=>{
+  s={n:$("n").value.trim()||"Craque",p:$("p").value,alt:Math.max(155,Math.min(205,+$("h").value||178)),af:a.value,clube:c.value,idade:6,q:10+r(6),tal:60+r(40),niv:0,jor:0,ep:{g:0,mvp:0,tr:0},j:0,g:0,mvp:0,t:0,d:20,sal:0,pub:[],bens:[],premios:[],fama:0,fase:"j",msg:"Primeiro dia no clube."};go()},true);
+}
+
+const PESO={"Avançado":[25,10,35,0,20,10],"Médio":[25,35,10,10,10,10],"Defesa":[10,10,0,45,20,15],"Guarda-redes":[30,25,20,5,10,10]};
+const atrib=()=>s.p=="Guarda-redes"?["Reflexos","Mãos","Saídas","Jogo de pés","Físico","Cabeça"]:["Técnica","Passe","Remate","Defesa","Físico","Cabeça"];
+const lim=v=>Math.max(1,Math.min(99,v));
+const media=()=>s.q=Math.round(s.at.reduce((t,v,k)=>t+v*PESO[s.p][k],0)/100);
+const casa=()=>s.bens.includes("Mansão")?12:s.bens.includes("Vivenda")?8:s.bens.includes("Apartamento")?4:0;
+function init(){if(!s.at){s.at=Array(6).fill(s.q);s.foco=0;s.st=100;s.les=0}}
+function jornada(treina){
+ init();s.jor++;
+ if(s.les){s.les--;s.st=Math.min(100,s.st+25+casa());s.msg=`Jornada ${s.jor}: lesionado, ficaste de fora.`}
+ else{
+  if(treina)s.ep.tr++;
+  const cansado=s.st<40,alt=s.idade>=16&&(s.alt>=185&&(s.p=="Defesa"||s.p=="Guarda-redes")||s.alt<=172&&(s.p=="Avançado"||s.p=="Médio"))?.5:0;
+  const boots=s.bens.includes("Profissionais")?2:0;
+  const nota=Math.min(10,Math.max(1,3+r(5)+alt+(treina?1:-1)-(cansado?1.5:0)+Math.max(0,(s.q+boots-MIN[s.niv])/20)));
+  const g=Math.floor(Math.random()*{"Avançado":1.2,"Médio":.6,"Defesa":.2,"Guarda-redes":0}[s.p]*nota/4);
+  s.j++;s.g+=g;s.ep.g+=g;
+  s.msg=`Jornada ${s.jor}, futebol de ${fut(s.idade)}: nota ${nota.toFixed(1)}, ${g} golo(s).`;
+  if(nota>=8){s.mvp++;s.ep.mvp++;s.msg+=" MVP do jogo!"}
+  s.st=Math.max(0,Math.min(100,s.st-(treina?35:15)+20+casa()));
+  if(Math.random()<(cansado?.12:.02)*(1-casa()/30)){
+   s.les=Math.max(1,1+r(3)-(casa()>=8?1:0));s.at[4]=lim(s.at[4]-2);media();
+   s.msg+=` Lesionaste-te! Paragem de ${s.les} jornada(s).`;
+  }
+ }
+ if(s.jor>=5)fim();
+}
+function fim(){
+ const i=s.idade,e=s.ep;
+ let d=i<24?e.tr-1:i<30?e.tr-3:e.tr-5;
+ if(i<30&&(e.mvp>=3||s.niv>=3))d++;
+ if(d>0&&s.q>=s.tal)d=0;
+ s.at=s.at.map((v,k)=>lim(v+d+(k==s.foco&&e.tr>=3&&s.q<s.tal?2:0)+(i<13&&k==0?1:0)+(i>=13&&i<19&&k==4?1:0)+(i>=30?(k==4?-2:k==5?2:0):0)));
+ media();
+ while(s.q>s.tal){s.at=s.at.map(v=>lim(v-1));media()}
+ s.st=100;s.les=0;
+ const ev=[],win=x=>{s.premios.push(x+" ("+i+" anos)");s.fama+=x=="Bola de Ouro"?40:8;ev.push("Prémio: "+x+"!")};
+ if(e.mvp>=3)win("Melhor jogador");
+ if(e.g>=5)win("Melhor marcador");
+ if(i>=19&&i<=21&&e.mvp>=2)win("Melhor jovem");
+ if(i>=19&&s.niv>=4&&s.q>=88&&e.mvp>=3&&r(100)<50)win("Bola de Ouro");
+ if(e.tr>=3&&s.q>MIN[s.niv]+8&&r(100)<35){s.t++;ev.push("Campeão!")}
+ if(i>=12&&i<=16&&s.q>i*2.5&&r(100)<50)ev.push("Convocado para a seleção da AF "+s.af+" (sub-"+(i+1)+").");
+ if(i>=14&&i<=20&&s.q>i*3&&r(100)<40){s.fama+=5;ev.push("Convocado para a seleção nacional sub-"+(i+1)+".")}
+ if(i>=19&&s.q>=78&&r(100)<50){s.fama+=10;ev.push("Convocado para a Seleção A!")}
+ if(i<18){s.d+=20+i*3;ev.push("Recebeste mesada.")}
+ else{const t=s.sal+s.pub.reduce((a,p)=>a+p.v,0);s.d+=Math.round(t*.6);s.pub=s.pub.filter(p=>--p.anos>0);ev.push("Recebeste "+eur(Math.round(t*.6))+" líquidos.")}
+ s.idade++;s.jor=0;s.ep={g:0,mvp:0,tr:0};s.prop=s.ad=null;
+ if(s.niv>0&&s.q<MIN[s.niv]-6){s.niv--;s.clube="Novo clube ("+NIV[s.niv]+")";s.sal=SAL[s.niv];ev.push("Desceste de nível.")}
+ if(s.grande&&s.idade<18&&s.q<13+3*(s.idade-6)){s.clube=s.casa;s.grande=0;ev.push("Foste dispensado e voltaste ao "+s.casa+".")}
+ if(s.grande&&s.idade>=18){s.niv=[4,3,2,1].find(n=>s.q>=MIN[n])||0;if(s.niv<4)s.clube=s.niv>1?s.clube+" B":s.casa;s.sal=SAL[s.niv];s.grande=0;ev.push("Primeiro contrato de sénior: "+s.clube+".")}
+ s.teste=null;
+ const bom=s.idade<18?s.idade>=9&&s.q>=13+3.6*(s.idade-6)&&e.mvp>=2:s.niv<4&&s.q>=MIN[4]-6;
+ if(bom&&!s.grande&&r(100)<60){s.teste=GRANDES[r(GRANDES.length)];ev.push("O "+s.teste+" chamou-te para testes!")}
+ if(s.idade>=18){
+  if(!s.sal)s.sal=SAL[0];
+  let n=s.niv<5&&s.q>=MIN[s.niv+1]&&r(100)<70?s.niv+1:r(100)<30?s.niv:null;
+  if(n!==null)s.prop={n,v:Math.round(SAL[n]*(.8+Math.random()*.4))};
+  if(s.fama>=10&&r(100)<60)s.ad={m:PUB[Math.min(5,Math.floor(s.fama/20))],v:s.fama*(200+r(300)),anos:2};
+ }
+ s.msg+=" Fim de época. "+ev.join(" ");
+ if(s.idade>=40)s.fase="fim";
+}
+
+function negociar(o){
+ if(r(100)<60){o.v=Math.round(o.v*1.2);s.msg="Aceitaram subir para "+eur(o.v)+"."}
+ else if(r(100)<50){s.msg="Não sobem o valor."}
+ else{s.msg="Retiraram a proposta.";if(o===s.prop)s.prop=null;else s.ad=null}
+ o.neg=1;go();
+}
+function proposta(o,txt,sim){
+ card(txt+": "+eur(o.v)+" por ano");
+ btn("Assinar",()=>{sim();go()},true);
+ if(!o.neg)btn("Negociar mais dinheiro",()=>negociar(o));
+}
+function loja(){
+ m.innerHTML="";card("Dinheiro: "+eur(s.d)+"<br>Uma casa ajuda a recuperar energia e a evitar lesões: quanto melhor, mais ajuda.");
+ for(const[cat,l]of Object.entries(LOJA))for(const[n,v]of l){
+  const adulto=!["Chuteiras","Roupa","Telemóveis"].includes(cat);
+  if(s.bens.includes(n)||adulto&&s.idade<18)continue;
+  btn(`${cat}: ${n}, ${eur(v)}`,()=>{if(s.d>=v){s.d-=v;s.bens.push(n);save();loja()}else alert("Ainda não tens dinheiro.")});
+ }
+ btn("Voltar",ver,true);
+}
+function novaFase(f){s.fase=f;s.anos=0;s.rep=Math.min(90,30+s.niv*10+s.t);s.msg=f=="t"?"Primeiro dia no banco.":"Os sócios elegeram-te presidente.";s.cx=100;go()}
+function gerir(op){
+ let f=s.rep+r(40)-20+[10,0,-10][op];s.anos++;
+ if(s.fase=="p"){s.cx+=[-25,5,30][op];s.rep+=op==1?3:0}
+ if(f>65){s.t++;s.rep+=8;s.msg="Título conquistado!"}else if(f<30){s.rep-=10;s.msg="Época para esquecer."}else s.msg="Época tranquila.";
+ s.rep=Math.min(100,s.rep);
+ if(s.rep<10||s.cx<0){s.fase="fim";s.msg+=" Saíste do cargo."}
+ go();
+}
+function ver(){
+ init();media();m.innerHTML="";const j=s.fase=="j";
+ card(`<b>${esc(s.n)}</b>, ${s.p}<br>${esc(s.clube)} (AF ${s.af})<br>`+(j?`${s.idade} anos, ${altura()} cm<br>${escalao(s.idade)}, futebol de ${fut(s.idade)}, ${NIV[s.niv]}<br>Média ${s.q}, energia ${s.st}%${s.les?", lesionado":""}<div class="g">${atrib().map((n,k)=>`<span>${n} ${s.at[k]}<br><progress max="99" value="${s.at[k]}"></progress></span>`).join("")}</div>`:`Reputação ${s.rep}, épocas no cargo ${s.anos||0}${s.fase=="p"?`, caixa ${s.cx} mil €`:""}`)+`<br>${s.j} jogos, ${s.g} golos, ${s.mvp} MVP, ${s.t} títulos<br>Dinheiro: ${eur(s.d)}`);
+ card(esc(s.msg));
+ if(j){
+  if(s.prop)proposta(s.prop,"Proposta de clube ("+NIV[s.prop.n]+")",()=>{if(s.prop.n!=s.niv)s.clube=["","Atlético da Serra","Sporting da Ribeira","União do Litoral",GRANDES[r(GRANDES.length)],"Royal Northbridge"][s.prop.n];s.niv=s.prop.n;s.sal=s.prop.v;s.prop=null;s.msg="Contrato assinado."});
+  if(s.ad)proposta(s.ad,"Publicidade "+s.ad.m,()=>{s.pub.push(s.ad);s.ad=null;s.msg="Publicidade assinada."});
+ m.insertAdjacentHTML("beforeend",`<label>Foco do treino<select id="f">${atrib().map((n,k)=>`<option value="${k}"${k==s.foco?" selected":""}>${n}</option>`).join("")}</select></label>`);
+  $("f").onchange=e=>{s.foco=+e.target.value;save()};
+  btn("Ir ao treino e jogar",()=>{jornada(true);go()},true);
+  btn("Descansar do treino e jogar",()=>{jornada(false);go()});
+  btn("Simular o resto da época",()=>{do jornada(s.st>=40);while(s.jor);go()});
+  if(s.idade>=30)btn("Terminar a carreira",()=>{s.fase="fim";s.msg="Penduraste as chuteiras.";go()});
+ }else if(s.fase=="fim"){
+  btn("Continuar como treinador",()=>novaFase("t"),true);btn("Ser presidente",()=>novaFase("p"),true);
+ }else(s.fase=="t"?["Jogar ao ataque","Equilibrar","Fechar a defesa"]:["Contratar reforços","Investir na formação","Poupar"]).forEach((t,i)=>btn(t,()=>gerir(i)));
+ if(j&&!s.jor&&!s.niv&&PERTO.includes(s.clube))PERTO.filter(c=>c!=s.clube).forEach(c=>btn("Mudar para "+c,()=>{s.clube=c;s.msg="Agora jogas no "+c+".";go()}));
+ if(j&&s.teste)btn("Ir aos testes ao "+s.teste,()=>{
+  const c=s.teste;s.teste=null;
+  if(r(100)<Math.min(85,35+(s.idade<18?s.q-13-3*(s.idade-6):s.q-60)*4)){
+   if(s.idade<18){s.casa=s.casa||s.clube;s.grande=1}else{s.niv=4;s.sal=SAL[4];s.prop=null}
+   s.clube=c;s.fama+=5;s.msg="Passaste nos testes! Agora és jogador do "+c+".";
+  }else s.msg="Não ficaste desta vez. Continua a trabalhar.";
+  go()},true);
+ btn("Loja",loja);
+ card("Os meus bens: "+(s.bens.join(", ")||"nada ainda")+"<br>Prémios: "+(s.premios.join(", ")||"nenhum ainda"));
+ btn("Apagar e começar de novo",()=>{if(confirm("Apagar esta carreira?")){s=null;try{localStorage.removeItem(K)}catch(e){}inicio()}});
+}
+try{s?ver():inicio()}catch(e){s=null;inicio()}
+</script>
+</body>
+</html>
