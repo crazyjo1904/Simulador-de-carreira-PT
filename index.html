@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="0.3.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Do pelado ao topo</title>
 <style>
 :root {
@@ -326,8 +326,6 @@ button:disabled {
 }
 .live-event.golo { border-left-color: #22c55e; background: rgba(34,197,94,.12); }
 .live-event.assist { border-left-color: #3b82f6; }
-.live-event.dilema-sucesso { border-left-color: #22c55e; background: rgba(34,197,94,.10); }
-.live-event.dilema-falha { border-left-color: #f97316; background: rgba(249,115,22,.10); }
 .live-event.cartao-a { border-left-color: #facc15; }
 .live-event.cartao-v { border-left-color: #dc2626; }
 .live-event.lesao { border-left-color: #f97316; }
@@ -422,6 +420,7 @@ button,select,input,textarea{background:#18223f;color:#e8eeff;border:1px solid #
 button.p{background:linear-gradient(90deg,#a3e635,#22d3ee);color:#06121f;border:0}
 button.sec{background:transparent;color:#c7d2fe;border-color:#39487c}
 #live{background:#070b17}
+@keyframes pop{0%{transform:scale(.3) rotate(-8deg);opacity:0}30%{transform:scale(1.1);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:0}}
 </style>
 </head>
 <body>
@@ -580,6 +579,7 @@ const treino=()=>TREINOS[s.p][s.foco]||TREINOS[s.p][0];
 function ajustaPos(){const l=posicoes();if(!l.includes(s.pos)){s.pos=l.find(x=>GRUPO[x]==s.p)||l[1];s.p=GRUPO[s.pos]}}
 function init() {
   ajustaPos();if(s.foco>3)s.foco=0;
+  if(s.idade==6&&!s.fraco&&s.at){s.fraco=1;s.at=s.at.map(v=>Math.max(1,Math.round(v*.5)));media()}
   if(s.v!==4){s.v=4;if(s.seed){s.jor=0;s.res=[];s.ult=null;s.ep={g:0,a:0,mvp:0,tr:0,am:0,vm:0}}}
   if (!s.at) {
     const n = atrib().length;
@@ -614,47 +614,45 @@ const nome=k=>["João","Tiago","Rui","Diogo","André","Miguel","Pedro","Bruno","
 const plantel=t=>Array.from({length:11},(_,i)=>nome(s.seed+t+i));
 const DERBIS=["Estrela de Santo André|JD Melidense","Estrela de Santo André|União de Santiago","Estrela de Santo André|Vasco da Gama de Sines","União de Santiago|Vasco da Gama de Sines","O Grandolense|União de Santiago","FC Barreirense|Fabril do Barreiro","Juventude de Évora|Lusitano de Évora"];
 const derbi=(a,b)=>DERBIS.some(d=>d.split("|").includes(a)&&d.split("|").includes(b));
-const QUIZ=("Capital da Austrália?|Camberra|Sydney|Melbourne;Quanto é 7×8?|56|54|64;Quem escreveu Os Lusíadas?|Luís de Camões|Fernando Pessoa|Eça de Queirós;Qual é o maior oceano?|Pacífico|Atlântico|Índico;Em que ano ocorreu a Revolução dos Cravos?|1974|1976|1968;Qual é o planeta mais próximo do Sol?|Mercúrio|Vénus|Marte;Qual é a fórmula química da água?|H2O|CO2|O2;Que rio atravessa Lisboa?|Tejo|Douro|Sado;Quantos lados tem um hexágono?|6|5|8;Capital do Canadá?|Otava|Toronto|Montreal;Quanto é metade de 3/4?|3/8|1/4|3/2;Quem foi o primeiro rei de Portugal?|D. Afonso Henriques|D. Dinis|D. João I;Que órgão bombeia o sangue?|Coração|Fígado|Pulmão;Em que continente fica o Egito?|África|Ásia|Europa;Qual é o plural de cidadão?|Cidadãos|Cidadões|Cidadães;Qual é o ponto mais alto de Portugal?|Montanha do Pico|Serra da Estrela|Pico Ruivo;Qual é a capital de Espanha?|Madrid|Barcelona|Sevilha;Quantos minutos tem uma hora e meia?|90|60|120;Qual é o maior mamífero do mundo?|Baleia-azul|Elefante-africano|Girafa;Que gás as plantas absorvem na fotossíntese?|Dióxido de carbono|Oxigénio|Azoto;Qual é a moeda oficial do Japão?|Iene|Won|Yuan;Em que país fica a cidade do Porto?|Portugal|Espanha|Brasil;Quantos jogadores tem uma equipa de futebol em campo no início do jogo?|11|10|12;Quanto vale um golo no futebol?|1|2|3;Que cartão representa uma expulsão no futebol?|Vermelho|Amarelo|Azul;Qual é a duração regulamentar de um jogo sénior de futebol, sem descontos e prolongamento?|90 minutos|80 minutos|100 minutos;Qual é a capital da Itália?|Roma|Milão|Nápoles;Que instrumento mede a temperatura?|Termómetro|Barómetro|Anemómetro;Qual é o resultado de 12 ao quadrado?|144|124|24;Quantos centímetros tem um metro?|100|10|1000;Qual é o maior continente em área?|Ásia|África|Europa;Que animal é conhecido como o rei da selva?|Leão|Tigre|Leopardo;Qual é o oceano que banha a costa oeste de Portugal?|Atlântico|Pacífico|Índico;Em que direção nasce o Sol?|Este|Oeste|Norte;Qual é o símbolo químico do ouro?|Au|Ag|Fe;Quem pintou a Mona Lisa?|Leonardo da Vinci|Pablo Picasso|Vincent van Gogh;Qual é a capital da Alemanha?|Berlim|Munique|Hamburgo;Quantos segundos tem um minuto?|60|100|30;Qual destes é um número primo?|13|15|21;Qual é o estado da água a 0 °C, em condições normais, no ponto de congelação?|Sólido|Gasoso|Plasma;Que seleção venceu o Euro 2016?|Portugal|França|Alemanha;Qual é o nome do estádio do Benfica?|Estádio da Luz|Estádio do Dragão|Estádio José Alvalade;Qual é a capital da Grécia?|Atenas|Esparta|Salónica;Que planeta é conhecido como planeta vermelho?|Marte|Júpiter|Saturno;Quantas cores tem o arco-íris na descrição tradicional?|7|5|9;Qual é o resultado de 15% de 200?|30|15|45;Qual é o idioma oficial do Brasil?|Português|Espanhol|Francês;Que parte da planta absorve normalmente água do solo?|Raiz|Flor|Folha;Qual é o maior deserto quente do mundo?|Saara|Gobi|Kalahari;Em que ano Portugal aderiu à então Comunidade Económica Europeia?|1986|1992|1974;Quantos lados tem um triângulo?|3|4|5;Qual é a capital da Irlanda?|Dublin|Cork|Galway;Que metal é líquido à temperatura ambiente?|Mercúrio|Ferro|Cobre;Qual é o nome do processo pelo qual a água passa de líquido a vapor?|Evaporação|Condensação|Solidificação;Qual é o primeiro mês do ano?|Janeiro|Março|Dezembro;Que equipa portuguesa é conhecida como os dragões?|FC Porto|Benfica|Sporting;Qual é a unidade básica de massa no Sistema Internacional?|Quilograma|Litro|Metro").split(";").map(q=>q.split("|"));
-const EVENTOS=[["Os amigos convidam-te para uma festa na véspera do jogo.",["Vou à festa",{st:-20,conf:-3,fama:2}],["Fico a descansar",{st:10}]],["Um colega está em baixo.",["Fico a falar com ele",{conf:8,st:-5}],["Vou para casa",{st:5,conf:-2}]],["A rádio local quer entrevistar-te.",["Aceito",{fama:4}],["Recuso",{conf:2}]],["Há teste amanhã e treino extra hoje.",["Estudo",{nota:2}],["Treino",{conf:4,nota:-2}]],["Almoço de família no domingo.",["Vou",{st:12}],["Vou correr",{st:-8,conf:3}]],["O mister pede-te para jogar fora da tua posição.",["Aceito",{conf:8,st:-5}],["Recuso",{conf:-8}]],
-["Um colega mais experiente chama-te para treinar combinações depois do treino.",["Fico a trabalhar com ele",{relColegas:5,st:-7}],["Vou descansar",{st:5}]],
-["Um colega critica uma decisão tua no último jogo.",["Converso com ele e esclareço tudo",{relColegas:4,conf:2}],["Respondo de forma brusca",{relColegas:-6,conf:-1}]],
-["Os adeptos pedem uma fotografia à saída do treino.",["Paro para os adeptos",{relAdeptos:5,fama:1}],["Estou cansado e sigo caminho",{st:4,relAdeptos:-1}]],
-["Um grupo de adeptos deixa uma mensagem de apoio nas redes sociais.",["Agradeço o apoio",{relAdeptos:3,conf:2}],["Ignoro as mensagens",{relAdeptos:0}]],
-["O treinador pergunta se queres fazer trabalho extra de finalização.",["Aceito o trabalho extra",{st:-8,conf:2}],["Prefiro recuperar",{st:8}]],
-["Tens um dia livre antes do próximo jogo.",["Passo tempo com os colegas",{relColegas:4,st:-3}],["Fico com a família e descanso",{st:7}]]];
+const QUIZ=("Capital da Austrália?|Camberra|Sydney|Melbourne;Quanto é 7×8?|56|54|64;Quem escreveu Os Lusíadas?|Camões|Pessoa|Eça;Maior oceano?|Pacífico|Atlântico|Índico;Ano da Revolução dos Cravos?|1974|1976|1968;Planeta mais próximo do Sol?|Mercúrio|Vénus|Marte;Símbolo químico da água?|H2O|CO2|O2;Rio que passa em Lisboa?|Tejo|Douro|Sado;Quantos lados tem um hexágono?|6|5|8;Capital do Canadá?|Otava|Toronto|Montreal;Metade de 3/4?|3/8|1/4|3/2;Primeiro rei de Portugal?|D. Afonso Henriques|D. Dinis|D. João I;Órgão que bombeia o sangue?|Coração|Fígado|Pulmão;Continente do Egito?|África|Ásia|Europa;Plural de cidadão?|Cidadãos|Cidadões|Cidadães;Ponto mais alto de Portugal?|Pico|Serra da Estrela|Gerês").split(";").map(q=>q.split("|"));
+const EVENTOS=[["Os amigos convidam-te para uma festa na véspera do jogo.",["Vou à festa",{st:-20,conf:-3,fama:2}],["Fico a descansar",{st:10}]],["Um colega está em baixo.",["Fico a falar com ele",{conf:8,st:-5}],["Vou para casa",{st:5,conf:-2}]],["A rádio local quer entrevistar-te.",["Aceito",{fama:4}],["Recuso",{conf:2}]],["Há teste amanhã e treino extra hoje.",["Estudo",{nota:2}],["Treino",{conf:4,nota:-2}]],["Almoço de família no domingo.",["Vou",{st:12}],["Vou correr",{st:-8,conf:3}]],["O mister pede-te para jogar fora da tua posição.",["Aceito",{conf:8,st:-5}],["Recuso",{conf:-8}]]];
 const AGENTES=[["Zé do Bairro",5,1.05],["Marta Lopes",8,1.12],["Global Stars",10,1.22]];
 function fase3(){
  if(s.conf===undefined)Object.assign(s,{conf:50,nota:12,ag:null,quiz:null,feitos:0,evento:null,acordo:null,rival:null});
- if(s.relColegas===undefined)s.relColegas=50;
- if(s.relAdeptos===undefined)s.relAdeptos=50;
- if(s.formaRecente===undefined)s.formaRecente=5.8;
  if(!s.rival){const o=clubesAF(s.af).filter(c=>c!=s.clube&&!GRANDES.includes(c));s.rival={n:nome(s.seed+"rival"),c:o[r(o.length)]||"Vizinhos FC",q:s.q+2,g:0}}
 }
 function depoisJogo(gm){
  fase3();const n=cal(lig()).length,x=cal(lig())[s.jor-1].find(q=>q.includes(s.clube));
- const notaUltima=Number(s.msg?.match(/Nota <b>([0-9.]+)/)?.[1]||5.8);
- if(!s.msg?.includes("Não utilizado")){
-  s.formaRecente=Math.max(1,Math.min(10,((s.formaRecente??5.8)*3+notaUltima)/4));
-  s.relColegas=Math.max(0,Math.min(100,s.relColegas+(notaUltima>=7?2:notaUltima<5?-2:0)));
-  s.relAdeptos=Math.max(0,Math.min(100,s.relAdeptos+(notaUltima>=7.5?2:notaUltima<4.5?-1:0)));
- }
  s.conf=Math.max(0,Math.min(100,s.conf+(gm?4:r(3)-1)));
  s.st=Math.min(100,s.st+(s.bens.includes("Fisioterapeuta particular")?5:0)+(s.bens.includes("Ginásio em casa")?3:0));
  if(x&&derbi(...x)){const u=s.res[s.jor-1],em=u[0]==s.clube;if((em?u[2]-u[3]:u[3]-u[2])>0){s.fama+=3;s.diario.push(`${s.idade} anos: vitória no dérbi ${u[0]} ${u[2]}-${u[3]} ${u[1]}.`)}}
- if(s.idade<=17&&s.feitos<3&&!s.quiz&&!s.quizResultado&&s.jor>=Math.floor(n*[.2,.5,.8][s.feitos])){s.feitos++;let usadas=s.quizUsadas||[];let disponiveis=QUIZ.map((q,i)=>({q,i})).filter(x=>!usadas.includes(x.i));if(disponiveis.length<5){usadas=[];disponiveis=QUIZ.map((q,i)=>({q,i}))}const escolhidas=disponiveis.sort(()=>Math.random()-.5).slice(0,5);s.quizUsadas=usadas.concat(escolhidas.map(x=>x.i));s.quiz={i:0,ok:0,q:escolhidas.map(x=>({p:x.q[0],c:x.q[1],r:null,o:x.q.slice(1).sort(()=>Math.random()-.5)}))}}
+ if(s.idade<=17&&s.feitos<3&&!s.quiz&&s.jor>=Math.floor(n*[.2,.5,.8][s.feitos])){s.feitos++;const b=[...QUIZ].sort(()=>Math.random()-.5).slice(0,5);s.quiz={i:0,ok:0,q:b.map(q=>({p:q[0],c:q[1],o:q.slice(1).sort(()=>Math.random()-.5)}))}}
  if(!s.evento&&r(100)<20)s.evento=r(EVENTOS.length);
  if(s.jor==Math.floor(n/2)&&s.idade>=9&&!s.acordo&&s.g+s.mvp>2&&r(100)<35){const c=lig(),m=clubesAF(s.af).filter(t=>t!=s.clube&&ovr(t,c)>ovr(s.clube,c));if(m.length)s.convite=m[r(m.length)]}
 }
+const QUIZF="Cidade do Vitória SC?|Guimarães|Setúbal|Braga;Onde joga o Benfica?|Estádio da Luz|Alvalade|Dragão;Cor principal do Sporting?|Verde|Azul|Vermelho;Estádio do FC Porto?|Dragão|Bessa|Luz;Clube do Bonfim?|Vitória de Setúbal|Boavista|Académica;Ano do primeiro Euro de Portugal?|2016|2004|2012;Clube dos estudantes de Coimbra?|Académica|Naval|Marítimo;Melhor marcador de sempre da seleção?|Cristiano Ronaldo|Eusébio|Pauleta;Capital da Noruega?|Oslo|Estocolmo|Bergen;Quanto é 15% de 200?|30|25|35;Maior planeta?|Júpiter|Saturno|Terra;Quem pintou a Mona Lisa?|Da Vinci|Picasso|Dalí".split(";").map(q=>q.split("|"));
+const novoQuiz=()=>{const T=[...QUIZ,...QUIZF];s.usadas=s.usadas||[];let l=T.filter(q=>!s.usadas.includes(q[0]));if(l.length<5){s.usadas=[];l=T}const b=l.sort(()=>Math.random()-.5).slice(0,5);s.usadas.push(...b.map(q=>q[0]));return{i:0,ok:0,q:b.map(q=>({p:q[0],c:q[1],o:q.slice(1).sort(()=>Math.random()-.5)}))}};
+const DIL={"Avançado":["🥅","Recebes na área, com um defesa pela frente e um colega solto.",[["Fintar o defesa",["Fintas","Técnica"],"golo"],["Rematar à baliza",["Remate"],"golo"],["Passar ao colega",["Passe","Inteligência"],"assist"],["Proteger e esperar",["Físico"],"falta"]]],
+"Médio":["🎯","Tens a bola à entrada da área e um avançado desmarca-se.",[["Passe a rasgar",["Passe","Improvisação"],"assist"],["Remate de longe",["Remate longe"],"golo"],["Fintar para dentro",["Fintas"],"falta"]]],
+"Defesa":["🛡️","O avançado foge em direção à tua área.",[["Carrinho",["Desarme","Agressividade"],"corte"],["Acompanhar e fechar",["Marcação"],"corte"],["Ir ao choque",["Físico"],"corte"]]],
+"Guarda-redes":["🧤","Um avançado aparece isolado.",[["Sair aos pés",["Saídas","Comando"],"corte"],["Esperar na linha",["Reflexos"],"corte"],["Fechar o ângulo",["Posicionamento"],"corte"]]]};
+const campo=()=>`<div style="position:relative;height:150px;max-width:420px;margin:8px auto;background:repeating-linear-gradient(90deg,#1f7a46 0 12.5%,#248a50 12.5% 25%);border:2px solid #fff;border-radius:8px"><i style="position:absolute;right:0;top:25%;height:50%;width:16%;border:2px solid #fff;border-right:0"></i><span style="position:absolute;left:55%;top:40%;font-size:24px;transition:all .9s">⚽</span></div>`;
+function gala(idade){
+ const meus=s.premios.filter(p=>p.endsWith("("+idade+" anos)")).map(p=>p.split(" (")[0]);
+ const cats=idade<19?["Melhor jovem da formação"]:idade<=21?["Melhor jovem do mundo","Bola de Ouro"]:["Bola de Ouro"];
+ s.gala=cats.map(c=>{const n=[0,1,2].map(i=>nome(s.seed+c+idade+i)),ganhou=c=="Bola de Ouro"?meus.includes(c):s.q>=(idade<19?6+3.9*(idade-6)+10:80)&&meus.length>0;
+  if(ganhou&&c!="Bola de Ouro"){s.premios.push(c+" ("+idade+" anos)");s.fama+=10}
+  return{c,n:[...n,s.n].sort(()=>Math.random()-.5),v:ganhou?s.n:n[0]}});
+}
 function fimFase3(ev){
- fase3();s.feitos=0;s.quiz=null;sobeDesce();
+ fase3();gala(s.idade);if(s.idade<=17)s.pend=Math.max(0,3-s.feitos);s.feitos=0;s.quiz=null;sobeDesce();
  if(s.acordo){s.clube=s.acordo;s.acordo=null;ev.push("Mudaste para o "+s.clube+".")}s.convite=null;
  const R=s.rival;R.q=Math.min(95,R.q+(s.idade<28?r(6):-r(3)));R.g+=r(12);
  if(s.ag){s.d-=Math.round((s.sal||0)*AGENTES[s.ag-1][1]/100)}
 }
 function cartoesFase3(){
  fase3();
- if(s.quizResultado){const R=s.quizResultado;card(`<b>Resultado do quiz</b><div style="font-size:26px;font-weight:800;margin:8px 0">${R.score}/5</div><b>Nota: ${R.score.toFixed(1).replace(".",",")}/5</b><hr>`);R.q.forEach((q,i)=>card(`<b>${i+1}. ${esc(q.p)}</b><br>${q.r===q.c?'<span style="color:#16834a;font-weight:700">✓ Certa</span>':'<span style="color:#c0392b;font-weight:700">✗ Errada</span>'}<br>A tua resposta: <b>${esc(q.r||"Sem resposta")}</b><br>Resposta certa: <b>${esc(q.c)}</b>`));btn("Continuar",()=>{s.quizResultado=null;go()},true);return}
- if(s.quiz){const Q=s.quiz,q=Q.q[Q.i];card(`<b>Quiz ${Q.i+1}/5</b><br>${q.p}<br><small>1 ponto por resposta certa · resultado no final</small>`);q.o.forEach(o=>btn(o,()=>{q.r=o;if(o===q.c)Q.ok++;if(++Q.i==5){const bom=Q.ok>=3;s.quizResultado={score:Q.ok,q:Q.q.map(x=>({p:x.p,r:x.r,c:x.c}))};s.nota=Math.max(0,Math.min(20,s.nota+(bom?2:-3)));s.msg=`Quiz concluído: ${Q.ok}/5 pontos.`;if(!bom)s.conf=Math.max(0,s.conf-8);s.quiz=null}go()}))}
+ if(s.quiz){const Q=s.quiz,q=Q.q[Q.i];card(`<b>Teste da escola ${Q.i+1}/5</b><br>${q.p}`);q.o.forEach(o=>btn(o,()=>{if(o===q.c)Q.ok++;if(++Q.i==5){const bom=Q.ok>=3;s.nota=Math.max(0,Math.min(20,s.nota+(bom?2:-3)));s.msg=`Acertaste ${Q.ok}/5. `+(bom?"Os teus pais estão contentes.":"Nota baixa: perdes confiança do mister.");if(!bom)s.conf=Math.max(0,s.conf-8);s.quiz=null}go()}))}
  if(s.evento!==null){const e=EVENTOS[s.evento];card(e[0]);e.slice(1).forEach(([t,f])=>btn(t,()=>{for(const k in f)s[k]=Math.max(0,Math.min(k=="nota"?20:k=="fama"?999:100,s[k]+f[k]));s.evento=null;go()}))}
  if(s.convite){card("Convite do "+esc(s.convite)+" para a próxima época.");btn("Aceitar",()=>{s.acordo=s.convite;s.convite=null;s.msg="Acordo fechado: mudas no fim da época.";go()},true);btn("Recusar",()=>{s.convite=null;go()})}
  if(s.idade>=16&&!s.ag){card("Escolhe um empresário (comissão sobre o salário)");AGENTES.forEach((a,i)=>btn(`${a[0]} (${a[1]}%)`,()=>{s.ag=i+1;go()}))}
@@ -671,7 +669,7 @@ function comps(){
 }
 function lig(){
  let c;
- if(s.idade<18)c={nome:escalao(s.idade)+(s.grande?" (elite)":" AF "+s.af),teams:s.grande?[...GRANDES]:DIV[s.af]?[...doClube(s.af,s.clube)]:clubesAF(s.af),base:12+3.5*(s.idade-6),jovem:1};
+ if(s.idade<18)c={nome:escalao(s.idade)+(s.grande?" (elite)":" AF "+s.af),teams:s.grande?[...GRANDES]:DIV[s.af]?[...doClube(s.af,s.clube)]:clubesAF(s.af),base:5+4.1*(s.idade-6),jovem:1};
  else{const l=comps();c=s.niv?l.find(x=>x.nome==NIV[s.niv]):l.find(x=>x.nome.startsWith("Distrital AF "+s.af)&&x.teams.includes(s.clube))||l.filter(x=>x.nome.startsWith("Distrital AF "+s.af)).pop()}
  if(!c.teams.includes(s.clube))c.teams.push(s.clube);
  return c;
@@ -768,14 +766,14 @@ function terminarLive(resultado) {
   s.st = res.stFinal;
   s.ultimoRelato = res.relato;
   s.msg = res.msg;
-  regista(liveState.scoreEu,liveState.scoreAdv);depoisJogo(res.g);
+  regista(liveState.scoreEu,liveState.scoreAdv);if(s.res[s.jor-1])s.res[s.jor-1][4]=liveState.marc||[];depoisJogo(res.g);
   if(res.g&&s.g==res.g)s.diario.push(`${s.idade} anos: primeiro golo, pelo ${s.clube}.`);
   if (s.jor >= N()) fim();
   go();
 }
 
 function iniciarLive(treina) {
-  init();s.cal=gerarCalendario();
+  init();s.cal=gerarCalendario();treina=fechaSemana();
   if(s.cal[s.jor].adv=="Folga"){s.jor++;regista();if(s.les)s.les--;s.st=Math.min(100,s.st+20);s.msg="A tua equipa folgou.";s.ultimoRelato=null;if(s.jor>=N())fim();go();return}
   if (s.les > 0) {
     s.les--;
@@ -847,94 +845,31 @@ function iniciarLive(treina) {
   }
 
   const c=lig(),meu=ovr(s.clube,c);
-  // A titularidade depende da confiança do treinador, forma recente, condição e nível do plantel.
-  const formaAtual=s.formaRecente??5.8, confianca=s.conf??50;
-  const indiceSelecao=(confianca-50)*0.42+(formaAtual-5.8)*9+(s.st-65)*0.10+(s.q-meu)*0.22;
-  const probTitular=Math.max(0.28,Math.min(0.96,0.80+indiceSelecao/100));
-  const titular=Math.random()<probTitular;
-  const probEntrar=Math.max(0.18,Math.min(0.94,0.72+indiceSelecao/115));
-  const suplenteUtilizado=!titular&&Math.random()<probEntrar;
-  const emCampo=titular||suplenteUtilizado;
-  const entradaMin=titular?1:suplenteUtilizado?54+r(25):91;
   let[gEq,gAdv]=placar(meu+(s.q-meu)*.3+((s.conf??50)-50)/20-ovr(adversario,c)+(casa?2:-2),Math.random);
   gEq=Math.max(gEq,golosAlvo+assistAlvo);
   const fimMeu=Math.min(lesaoEvento?lesaoEvento.min:91,vmAlvo?60+r(30):91);
-  const ad=(min,tipo,txt,x={})=>eventos.push({min,tipo,txt,...x}),meuMin=()=>Math.max(entradaMin,1+r(fimMeu-1)),n=esc(s.n),av=esc(adversario);
+  const ad=(min,tipo,txt,x={})=>eventos.push({min,tipo,txt,...x}),meuMin=()=>1+r(fimMeu-1),n=esc(s.n),av=esc(adversario);
   const eq=plantel(meuClube),rv=plantel(adversario),um=a=>a[r(a.length)];
-  for(let i=0;i<golosAlvo;i++)ad(meuMin(),"golo",`<span class="golo">⚽ GOLO!</span> ${n} marca de ${["finalização","cabeceamento","remate de longe","penálti"][r(4)]}!`,{popup:"golo",popupTxt:"⚽ GOLO!",eu:1});
-  for(let i=0;i<assistAlvo;i++)ad(meuMin(),"assist",`<span class="assist">🅰️ Assistência</span> de ${n}, e é golo!`,{eu:1});
-  for(let i=golosAlvo+assistAlvo;i<gEq;i++)ad(1+r(90),"chave",um([`Golo de ${um(eq)}!`,`${um(eq)} cabeceia para o fundo!`,`Bomba de ${um(eq)}, é golo!`,`${um(eq)} só teve de encostar.`]),{eu:1});
-  for(let i=0;i<gAdv;i++)ad(1+r(90),"chave",um([`Golo do ${av}, marca ${um(rv)}.`,`${um(rv)} não perdoa. Golo do ${av}.`,`Desvio infeliz e marca o ${av}.`]),{ele:1});
+  const R=Math.random,mm=()=>[meuClube,s.n,R()<.7?quem(meuClube,R):null];
+  for(let i=0;i<golosAlvo;i++)ad(meuMin(),"golo",`<span class="golo">⚽ GOLO!</span> ${n} marca de ${["finalização","cabeceamento","remate de longe","penálti"][r(4)]}!`,{popup:"golo",popupTxt:"⚽ GOLO!",eu:1,m:mm()});
+  for(let i=0;i<assistAlvo;i++)ad(meuMin(),"assist",`<span class="assist">🅰️ Assistência</span> de ${n}, e é golo!`,{eu:1,m:[meuClube,quem(meuClube,R),s.n]});
+  for(let i=golosAlvo+assistAlvo;i<gEq;i++){const[l]=lances(meuClube,1,R);ad(1+r(90),"chave",`Golo de ${l[1]}!${l[2]?` Assistência de ${l[2]}.`:""}`,{eu:1,m:l})}
+  for(let i=0;i<gAdv;i++){const[l]=lances(adversario,1,R);ad(1+r(90),"chave",`Golo do ${av}, marca ${l[1]}.`,{ele:1,m:l})}
+  for(let i=0;i<2+r(3);i++)ad(1+r(90),"chave",`Falta perigosa de ${um(r(2)?eq:rv)}.`,{fx:"falta"});
+  for(let i=0;i<r(3);i++)ad(1+r(90),"chave",`🟨 Amarelo para ${um(r(2)?eq:rv)}.`,{fx:"am"});
+  if(!r(8))ad(20+r(70),"chave",`🟥 Vermelho para ${um(rv)}!`,{fx:"vm"});
   
   const baralho=[`${n} pede a bola e toca simples.`,`${n} pressiona a saída adversária.`,`Grande ambiente na bancada.`,`O mister grita indicações a ${n}.`,`Bola dividida a meio-campo.`,`${av} troca a bola sem pressa.`,`Cruzamento largo, sai pela linha de fundo.`,`${um(eq)} tira dois do caminho.`,`${um(eq)} remata por cima.`,`Que corte de ${um(rv)}!`,`${um(rv)} isola-se, mas está fora de jogo.`,`Lançamento longo para a área do ${av}.`,`${um(eq)} e ${um(eq)} fazem uma bela tabela.`,`Bola ao poste do ${av}!`,`Susto! ${um(rv)} acerta na barra.`,`O árbitro manda jogar, a bancada protesta.`,`Levanta-se vento e a bola ganha vida própria.`,`${n} ganha um canto com muita garra.`,`Um senhor na bancada já sabe tudo de tática.`,`${um(rv)} trava ${um(eq)} em falta.`,`O guarda-redes agarra com segurança.`,`Jogo partido, ataques de um lado e do outro.`,`${n} recua para ajudar a defender.`,`Alívio para a mata, há que ir buscar outra bola.`,`O ${esc(meuClube)} sobe as linhas.`,`Cãibras para ${um(rv)}, o jogo para.`].sort(()=>Math.random()-.5);
   const jogada={[GR]:[`Grande defesa de ${n}!`,`${n} sai aos pés do avançado.`,`${n} voa e desvia para canto.`],[D]:[`${n} corta no momento certo.`,`${n} limpa de cabeça.`,`Desarme limpo de ${n}.`],[M]:[`${n} roda e lança o ataque.`,`Passe a rasgar de ${n}!`,`${n} recupera e respira o jogo.`],[A]:[`${n} arranca e ganha a linha.`,`${n} finta um e remata!`,`${n} desmarca-se entre os centrais.`]}[s.p];
   for(let min=3;min<90;min+=4)ad(min+r(3),"chave",r(4)&&baralho.length?baralho.pop():um(jogada));
-  // Dilemas em minutos variáveis. A frequência reage moderadamente à forma e às relações.
-  const relColegas = s.relColegas ?? 50, relAdeptos = s.relAdeptos ?? 50;
-  const formaRecente = s.formaRecente ?? 5.8;
-  const poolDilemas = [
-    {pergunta:"Recebes a bola de costas para a baliza. O defesa está muito perto.",op:[
-      {t:"Rodar rapidamente e arrancar",at:"Drible",ok:"Consegues ganhar meio metro e progredir.",ko:"O defesa lê a rotação e desarma-te."},
-      {t:"Devolver de primeira ao colega",at:"Passe",ok:"A tabela sai bem e continuas a jogada.",ko:"O passe sai curto e a equipa perde a bola."},
-      {t:"Proteger e esperar apoio",at:"Físico",ok:"Seguras a pressão e ganhas uma falta.",ko:"Ficas preso entre dois adversários."}]},
-    {pergunta:"Um colega aparece desmarcado, mas tens espaço para avançar.",op:[
-      {t:"Soltar já o passe",at:"Passe",ok:"Encontras o colega no espaço.",ko:"O defesa interceta a linha de passe."},
-      {t:"Levar a bola mais alguns metros",at:"Controlo de bola",ok:"Atrais a marcação e abres espaço.",ko:"Demoras demasiado e perdes a bola."},
-      {t:"Tentar a iniciativa individual",at:"Drible",ok:"Passas pelo primeiro adversário.",ko:"O segundo defesa fecha-te o caminho."}]},
-    {pergunta:"A equipa está a recuperar a bola. Tens de decidir rápido.",op:[
-      {t:"Fazer um passe vertical",at:"Passe",ok:"Que passe a rasgar linhas!",ko:"O passe é intercetado e trava o ataque."},
-      {t:"Conduzir para ganhar terreno",at:"Velocidade",ok:"Levas a equipa para a frente.",ko:"O adversário acompanha-te e recupera."},
-      {t:"Virar o centro de jogo",at:"Inteligência",ok:"Encontras espaço no lado contrário.",ko:"A mudança de flanco permite ao rival reorganizar-se."}]},
-    {pergunta:"A bola sobra à entrada da área.",op:[
-      {t:"Rematar de primeira",at:"Remate",ok:"Remate perigoso, o guarda-redes tem de defender.",ko:"O remate sai bloqueado."},
-      {t:"Dominar e procurar melhor ângulo",at:"Controlo de bola",ok:"Ganham-se condições para finalizar.",ko:"O defesa aproxima-se e tira-te espaço."},
-      {t:"Assistir um colega",at:"Passe",ok:"Encontras um colega em boa posição.",ko:"A defesa antecipa o passe."}]},
-    {pergunta:"O adversário está a preparar um contra-ataque.",op:[
-      {t:"Fazer a pressão imediata",at:"Agressividade",ok:"Consegues atrasar a saída adversária.",ko:"Ficas ultrapassado e o rival progride."},
-      {t:"Fechar a linha de passe",at:"Inteligência",ok:"Cortas a opção mais perigosa.",ko:"O adversário encontra outro caminho."},
-      {t:"Disputar o duelo físico",at:"Físico",ok:"Ganhos o contacto e recuperas a bola.",ko:"O adversário protege bem a posse."}]},
-    {pergunta:"Um colega pede-te a bola numa zona apertada.",op:[
-      {t:"Arriscar um passe entre linhas",at:"Passe",ok:"Que combinação! A equipa fica em vantagem.",ko:"O passe não passa pelo defesa."},
-      {t:"Fazer o passe simples",at:"Inteligência",ok:"Manténs a posse e reorganizas a equipa.",ko:"A receção do colega é pressionada."},
-      {t:"Tentar sair em drible",at:"Drible",ok:"Consegues escapar à pressão.",ko:"Perdes a bola junto à linha."}]},
-    {pergunta:"Tens espaço à frente e a equipa precisa de ganhar metros.",op:[
-      {t:"Acelerar com a bola",at:"Velocidade",ok:"Que arrancada, deixas o adversário para trás!",ko:"O defesa consegue acompanhar-te."},
-      {t:"Procurar uma combinação",at:"Passe",ok:"A combinação resulta e a equipa aproxima-se da área.",ko:"O colega não percebe a intenção."},
-      {t:"Rematar de longe",at:"Remate longe",ok:"Remate forte, obriga o guarda-redes a intervir.",ko:"A bola sai por cima."}]},
-    {pergunta:"O jogo está complicado e sentes a pressão.",op:[
-      {t:"Pedir a bola e assumir o jogo",at:"Coragem",ok:"Mostras personalidade e participas na construção.",ko:"A marcação aperta e perdes a posse."},
-      {t:"Jogar simples e ajudar a equipa",at:"Inteligência",ok:"A equipa volta a ganhar controlo.",ko:"O passe de segurança não chega ao destino."},
-      {t:"Procurar ganhar uma falta",at:"Físico",ok:"Proteges a bola e ganhas uma falta importante.",ko:"O árbitro manda seguir."}]}
-  ];
-  const nivelParticipacao = Math.max(0,Math.min(1,(relColegas+relAdeptos-100)/100));
-  const formaBonus = Math.max(-1,Math.min(1,(formaRecente-6)/2));
-  const numDilemas = Math.max(1,Math.min(4,2 + (nivelParticipacao>.55?1:0) + (formaBonus>.35?1:0) - (formaBonus<-.55?1:0)));
-  const minutosDilemas=[];
-  let tentativas=0;
-  while(minutosDilemas.length<numDilemas && tentativas++<100){
-    const minuto=7+r(80);
-    if(minutosDilemas.every(x=>Math.abs(x-minuto)>=9))minutosDilemas.push(minuto);
-  }
-  minutosDilemas.sort((a,b)=>a-b);
-  const dilemas=emCampo?minutosDilemas.filter(min=>min>=entradaMin).map(min=>{
-    const d=poolDilemas[r(poolDilemas.length)];
-    return {min,pergunta:d.pergunta,op:d.op};
-  }):[];
-  dilemas.forEach(d=>ad(d.min,"dilema",d.pergunta,{dilema:d}));
   if(derbi(meuClube,adversario))ad(2,"chave","É dérbi! Ninguém quer perder este.");
   if(s.rival&&s.rival.c===adversario)ad(5,"chave",`Do outro lado está ${esc(s.rival.n)}, o teu rival.`);
   ad(1,"chave",um([`Apita o árbitro, começa o ${esc(meuClube)} x ${av}.`,`Bola a rolar: ${esc(meuClube)} contra ${av}!`]));ad(45,"chave","Intervalo.");ad(90,"chave","Fim do jogo.");
+  if(fimMeu>15)ad(8+r(fimMeu-10),"dilema",`Momento decisivo para ${n}.`);
   if(fimMeu>12&&Math.random()<(s.p===GR?.25:s.p===D?.08:.25))ad(8+r(fimMeu-9),"pen",s.p===GR?`Penálti para o ${av}!`:`Penálti! ${n} pega na bola.`);
   if(amAlvo)ad(meuMin(),"cartao-a",`<span class="cartao-a">🟨 Cartão amarelo</span> para ${n}.`,{popup:"cartao-a",popupTxt:"🟨 AMARELO"});
   if(vmAlvo)ad(fimMeu,"cartao-v",`<span class="cartao-v">🟥 Cartão vermelho</span> para ${n}!`,{popup:"cartao-v",popupTxt:"🟥 VERMELHO"});
   if(lesaoEvento){lesaoEvento.feito=true;ad(lesaoEvento.min,"lesao",`Lesão de ${n}: ${lesaoEvento.nome}!`,{popup:"lesao",popupTxt:"🤕 LESÃO"})}
-  if(!titular) {
-    if(suplenteUtilizado) ad(entradaMin,"entrada",`${n} entra em campo como suplente.`,{});
-    else ad(8,"chave",`${n} fica no banco durante todo o encontro. O treinador opta por não o utilizar.`);
-  }
-  for(let i=eventos.length-1;i>=0;i--){
-    if(eventos[i].txt.includes(n) && (!emCampo || eventos[i].min<entradaMin)) eventos.splice(i,1);
-  }
   eventos.sort((a,b)=>a.min-b.min);
 
   liveState = {
@@ -956,7 +891,7 @@ function iniciarLive(treina) {
   $("live-popup").innerHTML = "";
   $("live").classList.remove("hidden");
 
-  liveState.t = 0; liveState.ult = Date.now(); liveState.pausa = false;
+  liveState.meu = s.clube; liveState.adv = s.cal[s.jor - 1].adv; liveState.t = 0; liveState.ult = Date.now(); liveState.pausa = false;
 
   const tick = () => {
     if (liveState.pausa) return;
@@ -984,48 +919,53 @@ function iniciarLive(treina) {
   };
 
   function processarEvento(ev) {
-    if (ev.tipo === "dilema") { resolverDilema(ev); return; }
     adicionarEventoLive(ev.min, ev.txt, ev.tipo);
     if (ev.popup) mostrarPopup(ev.popup, ev.popupTxt);
     if (ev.tipo === "golo") liveState.g++;
     if (ev.tipo === "assist") liveState.a++;
-    if (ev.tipo === "entrada") { mostrarPopup("entrada","🔄 ENTRASTE EM CAMPO"); }
     if (ev.tipo === "cartao-a") liveState.am++;
     if (ev.tipo === "cartao-v") liveState.vm++;
+    if(ev.m)(liveState.marc||(liveState.marc=[])).push(ev.m); anima(ev);
     liveState.scoreEu += ev.eu || 0; liveState.scoreAdv += ev.ele || 0;
     placarLive();
     if (ev.tipo === "pen") penalti(ev);
-  }
-  function resolverDilema(ev) {
-    const d = ev.dilema;
-    const resolver = (op, automatico=false) => {
-      const valor = (s.at[idx(op.at)] || (op.at === "Físico" ? fisico : op.at === "Inteligência" ? intel : 45));
-      const rival = Math.max(35, Math.min(85, ovr(adversario, lig()) * 0.72));
-      const relacaoBonus = ((s.relColegas ?? 50)-50)*0.0008 + ((s.relAdeptos ?? 50)-50)*0.00025;
-      const formaBonus = ((s.formaRecente ?? 5.8)-5.8)*0.018;
-      const prob = Math.max(0.18, Math.min(0.84, 0.49 + (valor-rival)*0.006 + relacaoBonus + formaBonus - (cansado ? 0.08 : 0)));
-      const sucesso = Math.random() < prob;
-      let texto = sucesso ? op.ok : op.ko;
-      if (sucesso && Math.random() < (op.at.includes("Remate") ? 0.10 : 0.055)) {
-        liveState.scoreEu++; liveState.g++; texto += " ⚽ GOLO!";
-      }
-      adicionarEventoLive(ev.min, `<b>${automatico ? "Decisão automática" : "A tua decisão"}:</b> ${op.t}<br>${texto}`, sucesso ? "dilema-sucesso" : "dilema-falha");
-      placarLive();
-      if (!automatico) { const caixa=document.getElementById("dilema-caixa"); if(caixa)caixa.remove(); liveState.ult=Date.now(); liveState.pausa=false; }
-    };
-    if (liveState.skip) { resolver(d.op[Math.floor(Math.random()*d.op.length)], true); return; }
-    liveState.pausa = true; liveState.parou = Date.now();
-    const caixa=document.createElement("div"); caixa.id="dilema-caixa";
-    caixa.style.cssText="position:fixed;inset:0;z-index:100000;background:rgba(3,10,20,.94);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px;color:#fff;text-align:center;gap:12px";
-    const titulo=document.createElement("h2"); titulo.textContent=`${ev.min}' · DECISÃO`; caixa.appendChild(titulo);
-    const pergunta=document.createElement("p"); pergunta.textContent=d.pergunta; pergunta.style.cssText="max-width:480px;font-size:17px"; caixa.appendChild(pergunta);
-    d.op.forEach(op=>{const b=document.createElement("button");b.textContent=op.t;b.style.cssText="width:100%;max-width:440px;margin:3px 0";b.onclick=()=>resolver(op);caixa.appendChild(b);});
-    const nota=document.createElement("small");nota.textContent="O resultado depende dos teus atributos, da condição física e da força do adversário.";nota.style.opacity=".7";caixa.appendChild(nota);
-    document.body.appendChild(caixa);
+    if (ev.tipo === "dilema") dilema(ev);
   }
   function placarLive() {
     $("live-gc").textContent = liveState.casa ? liveState.scoreEu : liveState.scoreAdv;
     $("live-gf").textContent = liveState.casa ? liveState.scoreAdv : liveState.scoreEu;
+  }
+  function dilema(ev) {
+    const d = DIL[s.p], adv = ovr(liveState.adv, lig()), col = quem(liveState.meu, Math.random, s.n);
+    const marca = v => (liveState.marc || (liveState.marc = [])).push(v);
+    const joga = ([t, at, tipo], cx) => {
+      const skill = at.reduce((x, n) => x + (s.at[idx(n)] || s.q), 0) / at.length;
+      const p = Math.max(.08, Math.min(.9, .5 + (skill - adv) / 60 + ((s.conf ?? 50) - 50) / 300 - (s.st < 40 ? .12 : 0) + (Math.random() - .5) * .2));
+      const ok = Math.random() < p; let txt, x = 75, y = 40;
+      if (tipo === "corte") {
+        if (ok) { txt = "Ganhaste o duelo!"; x = 25; }
+        else if (Math.random() < .5) { txt = "Ele passou e marcou."; liveState.scoreAdv++; marca([liveState.adv, quem(liveState.adv, Math.random), null]); x = 8; }
+        else txt = "Travaste em falta, livre para eles.";
+      } else if (!ok) { txt = Math.random() < .3 ? "A bola sobra e ganhas um canto." : "Perdeste a bola."; x = 40; y = 75; }
+      else if (tipo === "golo" && Math.random() < .25 + p / 2) { txt = "⚽ GOLO!"; liveState.scoreEu++; liveState.g++; marca([liveState.meu, s.n, null]); x = 92; }
+      else if (tipo === "assist" && Math.random() < .25 + p / 2) { txt = `Passe perfeito e ${col} marca!`; liveState.scoreEu++; liveState.a++; marca([liveState.meu, col, s.n]); x = 92; }
+      else if (tipo === "falta") txt = "Sofreste falta em zona perigosa.";
+      else txt = "Boa jogada, mas o guarda-redes segurou.";
+      ev.txt = `${t}: ${txt}`; adicionarEventoLive(ev.min, ev.txt, "chave"); placarLive();
+      if (!cx) return;
+      cx.innerHTML = `<h3>${txt}</h3>${campo()}`;
+      const bola = cx.querySelector && cx.querySelector("span");
+      if (bola) setTimeout(() => { bola.style.left = x + "%"; bola.style.top = y + "%"; }, 50);
+      const b = document.createElement("button"); b.textContent = "Continuar";
+      b.onclick = () => { cx.remove(); liveState.ult = Date.now(); liveState.pausa = false; }; cx.appendChild(b);
+    };
+    if (liveState.skip) return joga(d[2][r(d[2].length)]);
+    liveState.pausa = true;
+    const c = document.createElement("div");
+    c.style.cssText = "position:fixed;inset:0;z-index:99999;background:#030712f5;overflow:auto;padding:16px;color:#fff;text-align:center";
+    c.innerHTML = `<div style="font-size:56px">${d[0]}</div><h3>Minuto ${ev.min}, ${liveState.scoreEu}-${liveState.scoreAdv}</h3><p>${d[1]}</p>${campo()}`;
+    d[2].forEach(o => { const b = document.createElement("button"); b.textContent = o[0]; b.style.cssText = "max-width:420px;display:block;margin:8px auto"; b.onclick = () => joga(o, c); c.appendChild(b); });
+    document.body.appendChild(c);
   }
   function penalti(ev) {
     const gr = s.p === GR, zonas = ["↖ Cima esq.","↑ Cima meio","↗ Cima dir.","↙ Baixo esq.","↓ Baixo meio","↘ Baixo dir."];
@@ -1036,14 +976,14 @@ function iniciarLive(treina) {
       if (gr) {
         golo = !(Math.random() < (mesma ? .8 : lado ? .4 : .03));
         txt = golo ? "Golo de penálti, não chegaste lá." : "DEFENDESTE O PENÁLTI!";
-        if (golo) liveState.scoreAdv++;
+        if (golo) { liveState.scoreAdv++; (liveState.marc||(liveState.marc=[])).push([liveState.adv,quem(liveState.adv,Math.random),null]); }
       } else {
         const skill = ((s.at[idx("Remate")] || 40) + (s.at[idx("Bolas paradas")] || 40)) / 2;
         const fora = Math.random() < (z < 3 ? .18 : .06) * (1.3 - skill / 100);
         const defende = !fora && Math.random() < (mesma ? (z < 3 ? .55 : .8) : lado ? .25 : 0);
         golo = !fora && !defende;
         txt = golo ? "⚽ GOLO de penálti!" : fora ? "Penálti ao lado!" : "O guarda-redes defendeu o penálti!";
-        if (golo) { liveState.scoreEu++; liveState.g++; }
+        if (golo) { liveState.scoreEu++; liveState.g++; (liveState.marc||(liveState.marc=[])).push([liveState.meu,s.n,null]); }
       }
       ev.txt += " " + txt;
       adicionarEventoLive(ev.min, txt, golo ? "golo" : "chave");
@@ -1064,7 +1004,7 @@ function iniciarLive(treina) {
   function finalizarMatch() {
     if (liveTimer) { clearInterval(liveTimer); liveTimer = null; }
     const base = 18 + Math.floor(fisico / 12) + Math.floor(intel / 20);
-    const gasto = !liveState.emCampo ? 4 : liveState.suplenteUtilizado ? (treina ? 17 : 9) : (treina ? 26 : 14);
+    const gasto = 14;
     const bonusNota = notaBase >= 8 ? 4 : notaBase >= 6.5 ? 2 : 0;
     const stFinal = Math.max(0, Math.min(100, s.st - gasto + base + casaBonus() + bonusNota));
 
@@ -1077,7 +1017,6 @@ function iniciarLive(treina) {
 
     const mvp = notaBase >= 8.2 && liveState.g + liveState.a >= 1;
     let msg = `Jornada ${s.jor} · ${escalao(s.idade)} · ${fut(s.idade)}v${fut(s.idade)}<br>`;
-    msg += liveState.titular ? "Titular · " : liveState.suplenteUtilizado ? `Suplente utilizado (${liveState.entradaMin}') · ` : "Não utilizado · ";
     msg += `Nota <b>${notaBase.toFixed(1)}</b> · ${liveState.g} golo(s) · ${liveState.a} assistência(s)`;
     if (liveState.am) msg += ` · <span class="badge yellow">${liveState.am}🟨</span>`;
     if (liveState.vm) msg += ` · <span class="badge red">${liveState.vm}🟥</span>`;
@@ -1282,7 +1221,7 @@ function ver() {
   const j = s.fase === "j";
   if (j) s.cal = gerarCalendario();
 
-  let html = `<b style="font-size:18px">${esc(s.n)}</b> · ${s.pos} <span class="badge">v0.3.0 · 30/12/2026</span><br>
+  let html = `<b style="font-size:18px">${esc(s.n)}</b> · ${s.pos}<br>
     <span class="badge">${esc(s.clube)}</span> <span class="badge">${s.af}</span><br>`;
   if (j) {
     html += `${s.idade} anos · ${altura()} cm · ${escalao(s.idade)} · ${fut(s.idade)}v${fut(s.idade)}<br>
@@ -1371,8 +1310,8 @@ function ver() {
           s.j++; s.g += g; s.a = (s.a||0) + a;
           s.ep.g += g; s.ep.a = (s.ep.a||0) + a;
           if (nota >= 8.2) { s.mvp++; s.ep.mvp++; }
-          s.st = Math.max(20, Math.min(100, s.st - (treina ? 22 : 10) + 20 + casaBonus()));
-          regista(undefined,undefined,g+a);
+          s.st = Math.max(20, Math.min(100, s.st - 10 + 20 + casaBonus()));
+          regista(undefined,undefined,g+a);marcaMeu(g,a);s.sem=null;
           s.msg = `Jornada ${s.jor} (rápido): nota ${nota.toFixed(1)}, ${g}G ${a}A vs ${adv}`;
         }
       } while (s.jor < tot);
@@ -1421,7 +1360,7 @@ function ver() {
 }
 
 function inicio() {
-  m.innerHTML = `<div class="c"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><b>Do pelado ao topo</b><span class="badge">v0.3.0 · 30/12/2026</span></div><div style="font-size:12px;color:var(--muted);margin-bottom:10px">Atualização: quizzes com mais variedade e correção final.</div>
+  m.innerHTML = `<div class="c">
     <label>Nome<input id="n" maxlength="24" placeholder="O teu nome de craque"></label>
     <label>Posição<select id="p">${opts(["Pivô","Ala","Fixo","Guarda-redes"])}</select></label>
     <label>Altura em adulto (cm)<input id="h" type="number" min="155" max="205" value="178"></label>
@@ -1436,7 +1375,7 @@ function inicio() {
       n: $("n").value.trim() || "Craque", p: GRUPO[$("p").value], pos: $("p").value,
       alt: Math.max(155, Math.min(205, +$("h").value || 178)),
       af: a.value, clube: c.value, idade: 6,
-      q: 11 + r(7), tal: 62 + r(35), niv: 0, jor: 0,
+      q: 5 + r(4), tal: 62 + r(35), niv: 0, jor: 0,
       ep: { g: 0, a: 0, mvp: 0, tr: 0, am: 0, vm: 0 },
       j: 0, g: 0, a: 0, mvp: 0, t: 0, am: 0, vm: 0,
       d: 15, sal: 0, pub: [], bens: [], premios: [], fama: 0,
@@ -1449,6 +1388,88 @@ function inicio() {
   }, true);
 }
 
+
+const pesoJ=[0,1,1,1,1,3,3,3,7,7,7];
+function quem(t,rnd,fora){const e=plantel(t);let x=rnd()*34,i=0;while((x-=pesoJ[i])>0&&i<10)i++;return e[i]===fora?e[(i+3)%11]:e[i]}
+function lances(t,n,rnd){return Array.from({length:n},()=>{const g=quem(t,rnd);return[t,g,rnd()<.7?quem(t,rnd,g):null]})}
+function marcaMeu(g,a){const u=s.res[s.jor-1];if(!u)return;const em=u[0]==s.clube,n=em?u[2]:u[3],o=em?u[3]:u[2],R=Math.random,l=lances(s.clube,n,R);l.forEach((x,i)=>{if(i<g){x[1]=s.n;x[2]=quem(s.clube,R)}else if(i<g+a)x[2]=s.n});u[4]=[...l,...lances(u[em?1:0],o,R)]}
+function stats(c){
+ const G={},A={},V={},meu=minha(c),mais=(o,n,t)=>{if(n){const k=n+" ("+t+")";o[k]=(o[k]||0)+1}};
+ for(let k=0;k<Math.min(s.jor,cal(c).length);k++)for(const u of jogos(c,k,meu)){if(!u)continue;const[x,y,a,b]=u;let i=0;const rnd=()=>hash([s.seed,s.idade,c.nome,k,x,i++].join("#"));
+  const l=u[4]||[...lances(x,a,rnd),...lances(y,b,rnd)];l.forEach(([t,g,as])=>{mais(G,g,t);mais(A,as,t)});
+  const w=a>=b?x:y,top=l.find(q=>q[0]==w);mais(V,top?top[1]:quem(w,rnd),w)}
+ return{G,A,V};
+}
+function melhores(sel){
+ const l=comps(),m1=lig(),t=[m1,...l.filter(c=>c.nome!=m1.nome)],c=t[sel||0],S=stats(c);
+ m.innerHTML="";nav("Melhores");m.insertAdjacentHTML("beforeend",`<select id="mc2">${t.map((x,i)=>`<option value="${i}"${i==(sel||0)?" selected":""}>${x.nome}</option>`).join("")}</select>`);
+ $("mc2").onchange=e=>melhores(+e.target.value);
+ for(const[n,o]of[["Marcadores",S.G],["Assistências",S.A],["MVPs",S.V]])card(`<b>${n}</b><br>`+(Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v],i)=>`${i+1}. ${esc(k)}: <b>${v}</b>`).join("<br>")||"Ainda sem jogos."));
+}
+let aba="Jogo";
+function nav(at){
+ const d=document.createElement("div");d.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px";
+ ["Jogo","Treino","Tabelas","Melhores","Loja","Mais"].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.style.cssText="margin:0;padding:9px 2px;font-size:14px";if(n==at)b.className="p";
+  b.onclick=()=>{aba=n;if(n=="Tabelas"){competicoes(0);nav(n)}else if(n=="Melhores")melhores(0);else if(n=="Loja"){loja();nav(n)}else ver()};d.appendChild(b)});
+ m.prepend?m.prepend(d):m.appendChild(d);
+}
+const nSess=()=>s.idade<13?3:s.idade<17?4:5;
+const semana=()=>s.sem||(s.sem={feitos:0,pts:0,trat:0});
+function sessao(int){
+ const w=semana();if(w.feitos>=nSess())return;w.feitos++;
+ if(s.les){w.trat++;s.st=Math.min(100,s.st+6);s.msg="Sessão de recuperação feita."}
+ else if(!int){s.st=Math.min(100,s.st+7);s.msg="Descansaste."}
+ else{w.pts+=int;s.st=Math.max(0,s.st-[0,2,4,8][int]);s.xp=s.xp||{};const nomeT=treino()[1][0],k=atrib().indexOf(nomeT);
+  s.xp[nomeT]=(s.xp[nomeT]||0)+int;s.msg="Treino feito.";
+  if(s.xp[nomeT]>=14){s.xp[nomeT]=0;if(s.q<s.tal&&k>=0){s.at[k]=Math.min(99,s.at[k]+1);media();s.msg=`${nomeT} subiu para ${s.at[k]}!`}}
+  if(int==3&&Math.random()<(s.st<40?.08:.02)){s.les=1+r(2);s.msg="Lesionaste-te no treino!"}}
+}
+function fechaSemana(){
+ const w=semana();while(w.feitos<nSess())sessao(s.st>45?2:0);
+ if(s.les&&w.trat>=nSess()&&Math.random()<.5)s.les--;
+ const ok=w.pts>=nSess();s.sem=null;return ok;
+}
+function treinoUI(){
+ const w=semana(),tot=nSess();
+ card(`<b>Treinos da semana</b>: ${w.feitos}/${tot}<br>Energia ${s.st}%${s.les?"<br>Estás lesionado: tratamento e recuperação.":""}<br>${esc(s.msg)}`);
+ if(w.feitos>=tot){card("Semana de treinos completa. Vai ao jogo!");return}
+ (s.les?[["Tratamento",0],["Treino de recuperação",0]]:[["Intensidade baixa",1],["Intensidade média",2],["Intensidade alta (risco)",3],["Descansar",0]]).forEach(([t,i])=>btn(t,()=>{sessao(i);save();ver()}));
+}
+const ver0=ver;
+ver=function(){
+ init();
+ if(!s.quiz&&s.pend>0&&s.idade<=17){s.pend--;s.quiz=novoQuiz()}
+ if(s.quiz){m.innerHTML="";const Q=s.quiz,q=Q.q[Q.i];card(`<h2>Teste da escola</h2>Pergunta ${Q.i+1} de 5 (obrigatório)<br><br><b>${q.p}</b>`);
+  q.o.forEach(o=>btn(o,()=>{if(o===q.c)Q.ok++;if(++Q.i==5){const bom=Q.ok>=3;s.nota=Math.max(0,Math.min(20,s.nota+(bom?2:-3)));if(!bom)s.conf=Math.max(0,s.conf-8);s.msg=`Acertaste ${Q.ok}/5 no teste.`;s.quiz=null}save();ver()}));return}
+ if(s.gala&&s.gala.length){const g=s.gala[0];m.innerHTML="";card(`<div style="text-align:center"><div style="font-size:64px">🏆✨</div><h2>Gala</h2><b>${g.c}</b><br>Nomeados:<br>${g.n.map(esc).join("<br>")}</div>`);
+  btn("Abrir o envelope",()=>{m.innerHTML="";card(`<div style="text-align:center"><div style="font-size:64px">🎉</div>${g.c}<h2>${esc(g.v)}</h2></div>`);btn("Continuar",()=>{s.gala.shift();save();ver()},true)},true);return}
+ ver0();if(s.fase!="j"){return}
+ const kids=[...(m.children||[])];
+ kids.forEach((el,i)=>{const t=el.textContent||"",sel=el.querySelector&&el.querySelector("#f");
+  if(/Competições|^Loja|Descansar do treino/.test(t)&&el.tagName=="BUTTON"){el.remove();return}
+  if(/Ir ao treino/.test(t)&&el.tagName=="BUTTON")el.textContent="⚽ Jogar o jogo";
+  const grupo=i==0?"*":sel?"Treino":/^(Classificação|Última jornada)/.test(t)?"x":/^(Diário|Os meus bens)|Guardar e exportar|Apagar/.test(t)?"Mais":"Jogo";
+  if(grupo!="*"&&grupo!=aba)el.style.display="none"});
+ if(aba=="Treino")treinoUI();
+ nav(aba);
+};
+function jogoNeg(fim){
+ const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:99999;background:#000d;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:24px;text-align:center";
+ d.innerHTML="<h2>Negociação</h2><p>Trava o marcador no verde!</p>";
+ const barra=document.createElement("div"),mk=document.createElement("div"),b=document.createElement("button");
+ barra.style.cssText="position:relative;height:36px;border-radius:18px;background:linear-gradient(90deg,#ef4444,#facc15 30%,#22c55e 45% 55%,#facc15 70%,#ef4444)";
+ mk.style.cssText="position:absolute;top:-6px;width:6px;height:48px;background:#fff";barra.appendChild(mk);
+ let x=0,v=2.6;const t=setInterval(()=>{x+=v;if(x>=100||x<=0)v=-v;mk.style.left=x+"%"},16);
+ b.textContent="Fechar!";b.className="p";b.onclick=()=>{clearInterval(t);d.remove();const dist=Math.abs(x-50);fim(dist<6?1.3:dist<18?1.15:dist<32?1:.9)};
+ d.appendChild(barra);d.appendChild(b);document.body.appendChild(d);
+}
+function negociar(o){jogoNeg(f=>{o.neg=1;o.v=Math.round(o.v*f);s.msg=(f>1?"Grande negócio! ":f<1?"Correu mal. ":"Sem alterações. ")+"Proposta: "+eur(o.v);go()})}
+function anima(ev){
+ if(liveState.skip)return;
+ const a=ev.ele?["😡","GOLO SOFRIDO","#b91c1c"]:ev.eu&&!ev.popup?["🎉","GOLO!","#15803d"]:ev.fx=="falta"?["⚠️","FALTA PERIGOSA","#b45309"]:ev.fx=="am"?["🟨","AMARELO","#a16207"]:ev.fx=="vm"?["🟥","VERMELHO","#991b1b"]:null;
+ if(!a)return;const d=document.createElement("div");d.style.cssText=`position:fixed;left:8%;right:8%;top:30%;z-index:99998;pointer-events:none;text-align:center;padding:20px;border-radius:24px;color:#fff;font:800 28px system-ui;background:${a[2]};animation:pop 1s ease forwards`;
+ d.innerHTML=`<div style="font-size:64px">${a[0]}</div>${a[1]}`;document.body.appendChild(d);setTimeout(()=>d.remove(),1000);
+}
 try { s ? ver() : inicio(); } catch(e) { console.error(e); s = null; inicio(); }
 </script>
 </body>
