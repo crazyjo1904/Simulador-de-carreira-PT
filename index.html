@@ -421,11 +421,14 @@ button.p{background:linear-gradient(90deg,#a3e635,#22d3ee);color:#06121f;border:
 button.sec{background:transparent;color:#c7d2fe;border-color:#39487c}
 #live{background:#070b17}
 @keyframes pop{0%{transform:scale(.3) rotate(-8deg);opacity:0}30%{transform:scale(1.1);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:0}}
+button{box-shadow:0 4px 0 #0007,0 6px 16px #0005;transition:transform .08s,box-shadow .08s,filter .15s;-webkit-tap-highlight-color:transparent;font-weight:700}
+button:active{transform:translateY(4px) scale(.96);box-shadow:0 0 0 #0007;filter:brightness(1.35)}
+.c{box-shadow:0 8px 24px #0006}
 </style>
 </head>
 <body>
 <header>
-  <h1>Do pelado ao topo</h1><small>Versão 2.1 · 30/12/2026</small>
+  <h1>Do pelado ao topo</h1><small>Versão 2.2 · 30/12/2026</small>
   <div class="subtitle">Carreira de futebol · Portugal</div>
 </header>
 <main id="m"></main>
@@ -891,7 +894,7 @@ function iniciarLive(treina) {
   $("live-popup").innerHTML = "";
   $("live").classList.remove("hidden");
 
-  liveState.meu = s.clube; liveState.adv = s.cal[s.jor - 1].adv; liveState.gasto = 0; liveState.prox = 10; liveState.t = 0; liveState.ult = Date.now(); liveState.pausa = false;
+  liveState.meu = s.clube; liveState.adv = s.cal[s.jor - 1].adv; liveState.visto = null; liveState.gasto = 0; liveState.prox = 10; liveState.t = 0; liveState.ult = Date.now(); liveState.pausa = false;
 
   const tick = () => {
     if (liveState.pausa) return;
@@ -932,6 +935,9 @@ function iniciarLive(treina) {
     if (ev.tipo === "dilema") dilema(ev);
   }
   function placarLive() {
+    const v=liveState.visto||(liveState.visto=[0,0,0]);
+    if(!liveState.skip){if(liveState.scoreEu>v[0])festejo(liveState.g>v[2]?"meu":"equipa");else if(liveState.scoreAdv>v[1])festejo("deles")}
+    liveState.visto=[liveState.scoreEu,liveState.scoreAdv,liveState.g];
     $("live-gc").textContent = liveState.casa ? liveState.scoreEu : liveState.scoreAdv;
     $("live-gf").textContent = liveState.casa ? liveState.scoreAdv : liveState.scoreEu;
   }
@@ -1415,7 +1421,7 @@ function marcar(g,f){const n=(m.children||[]).length;f();[...(m.children||[])].s
 function abaGala(){card(`<div style="text-align:center;font-size:48px">🏆</div><b>Galas</b><br>${(s.galas||[]).slice().reverse().map(g=>`${g.i} anos · ${g.c}: <b>${esc(g.v)}</b><br><small>Nomeados: ${g.n.map(esc).join(", ")}</small>`).join("<br>")||"A primeira gala é no fim da época."}`)}
 function inicio() {
   m.innerHTML = `<div class="c">
-    <p><b>Versão 2.1 · 30/12/2026</b></p>
+    <p><b>Versão 2.2 · 30/12/2026</b></p>
     <label>Nome<input id="n" maxlength="24" placeholder="O teu nome de craque"></label>
     <label>Posição<select id="p">${opts(["Pivô","Ala","Fixo","Guarda-redes"])}</select></label>
     <label>Altura em adulto (cm)<input id="h" type="number" min="155" max="205" value="178"></label>
@@ -1499,7 +1505,7 @@ ver=function(){
  if(s.gala&&s.gala.length){const g=s.gala[0];m.innerHTML="";card(`<div style="text-align:center"><div style="font-size:64px">🏆✨</div><h2>Gala</h2><b>${g.c}</b><br>Nomeados:<br>${g.n.map(esc).join("<br>")}</div>`);
   btn("Abrir o envelope",()=>{m.innerHTML="";card(`<div style="text-align:center"><div style="font-size:64px">🎉</div>${g.c}<h2>${esc(g.v)}</h2></div>`);btn("Continuar",()=>{s.gala.shift();save();ver()},true)},true);return}
  ver0();if(s.fase!="j"){return}
- if(aba=="Gala")abaGala();
+ if(aba=="Gala")abaGala();if(aba=="Mais")marcar("Mais",abaTema);
  const kids=[...(m.children||[])];
  kids.forEach((el,i)=>{const t=el.textContent||"",sel=el.querySelector&&el.querySelector("#f");
   if(/Competições|^Loja|Descansar do treino/.test(t)&&el.tagName=="BUTTON"){el.remove();return}
@@ -1521,10 +1527,50 @@ function jogoNeg(fim){
  b.textContent="Fechar!";b.className="p";b.onclick=()=>{clearInterval(t);d.remove();const dist=Math.abs(x-50);fim(dist<6?1.3:dist<18?1.15:dist<32?1:.9)};
  d.appendChild(barra);d.appendChild(b);document.body.appendChild(d);
 }
-function negociar(o){jogoNeg(f=>{o.neg=1;o.v=Math.round(o.v*f);s.msg=(f>1?"Grande negócio! ":f<1?"Correu mal. ":"Sem alterações. ")+"Proposta: "+eur(o.v);go()})}
+const FACTOS=[["Fundação do Benfica",1904],["Fundação do Sporting",1906],["Fundação do FC Porto",1893],["Fundação do SC Braga",1921],["Fundação do Vitória de Guimarães",1922],["Fundação do Vitória de Setúbal",1910],["Fundação do Boavista",1903],["Fundação do Barreirense",1911],["Fundação do Belenenses",1919],["1.ª Taça dos Campeões do Benfica",1961],["Taça das Taças do Sporting",1964],["Mundial em que Eusébio foi o melhor marcador",1966],["1.ª Taça dos Campeões do FC Porto",1987],["Bola de Ouro de Figo",2000],["Euro organizado em Portugal",2004],["Portugal campeão da Europa",2016],["1.ª Liga das Nações ganha por Portugal",2019],["Nascimento de Cristiano Ronaldo",1985],["Nascimento de Eusébio",1942]];
+function negociar(o){
+ const l=[...FACTOS].sort(()=>Math.random()-.5).filter((x,i,a)=>a.findIndex(y=>y[1]==x[1])==i).slice(0,4);let n=0,ok=0;
+ const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:99999;background:#030712f7;color:#fff;overflow:auto;padding:24px;text-align:center";document.body.appendChild(d);
+ const passo=()=>{const[a,b]=[l[n],l[n+1]];d.innerHTML=`<h2>Maior ou Menor? ${n+1}/3</h2><p>${a[0]}: <b style="font-size:28px">${a[1]}</b></p><p>${b[0]}: <b style="font-size:28px">?</b></p>`;
+  [["⬆️ Maior (depois)",1],["⬇️ Menor (antes)",-1]].forEach(([t,v])=>{const q=document.createElement("button");q.textContent=t;q.style.cssText="max-width:420px;display:block;margin:10px auto";q.onclick=()=>{if((b[1]-a[1])*v>0)ok++;if(++n<3)passo();else{d.remove();const f=[.9,1,1.15,1.3][ok];o.neg=1;o.v=Math.round(o.v*f);s.msg=`Acertaste ${ok}/3. Proposta: ${eur(o.v)} por ano.`;go()}};d.appendChild(q)})};
+ passo();
+}
+let AC=null;
+const acorda=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=="suspended")AC.resume()}catch(e){}};
+if(typeof document!="undefined"&&document.addEventListener)document.addEventListener("pointerdown",acorda);
+function ruido(quando,dur,freq,vol){const n=Math.floor(AC.sampleRate*dur),b=AC.createBuffer(1,n,AC.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+ const f=AC.createBiquadFilter(),g=AC.createGain(),o=AC.createBufferSource();o.buffer=b;f.type="lowpass";f.frequency.value=freq;g.gain.value=vol;o.connect(f);f.connect(g);g.connect(AC.destination);o.start(AC.currentTime+quando)}
+function tom(quando,dur,de,para,vol,tipo){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+quando;o.type=tipo;o.frequency.setValueAtTime(de,t);o.frequency.exponentialRampToValueAtTime(para,t+dur);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(vol,t+dur*.15);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur)}
+function som(golo){
+ if(tema().mudo||!AC)return;
+ try{if(golo){ruido(0,1.8,900,.35);for(let i=0;i<7;i++)ruido(.1+Math.random()*1.4,.25,2500+Math.random()*4000,.7);tom(.2,.6,500,2200,.07,"sine");tom(.7,.6,600,2600,.06,"sine")}
+ else{ruido(0,1.4,400,.25);[220,185,147].forEach(f=>tom(0,1.5,f,f*.7,.09,"sawtooth"))}}catch(e){}
+}
+function festejo(tipo){
+ som(tipo!="deles");if(!document.body)return;
+ const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:100001;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;font:900 34px system-ui;color:#fff";
+ const T={meu:["radial-gradient(circle,#f59e0bee,#7c2d12cc)",`<div><div style="font-size:90px">🌟⚽🌟</div>GOLOOO!<br>${esc(s.n)}!</div>`,"🎉"],equipa:["transparent",`<div style="background:#15803d;padding:18px 30px;border-radius:18px">🙌 Golo da equipa!</div>`,"🟢"],deles:["#450a0add",`<div><div style="font-size:70px">😞</div>Golo sofrido</div>`,"💧"]}[tipo];
+ d.style.background=T[0];d.innerHTML=T[1];document.body.appendChild(d);
+ if(d.animate){const k={meu:[{transform:"scale(.1) rotate(-25deg)"},{transform:"scale(1.15) rotate(4deg)",offset:.3},{transform:"scale(1)"}],equipa:[{transform:"translateX(-100%)"},{transform:"translateX(0)",offset:.25},{transform:"translateX(0)",offset:.75},{transform:"translateX(100%)"}],deles:[0,-14,14,-10,10,-5,0].map(x=>({transform:`translateX(${x}px)`}))}[tipo];d.animate(k,{duration:tipo=="meu"?1800:1200});
+  for(let i=0;i<(tipo=="meu"?40:tipo=="equipa"?0:18);i++){const c=document.createElement("span");c.textContent=T[2];c.style.cssText=`position:absolute;top:-8%;left:${Math.random()*95}%;font-size:22px`;d.appendChild(c);c.animate&&c.animate([{transform:"translateY(0)"},{transform:`translateY(115vh) rotate(${Math.random()*720}deg)`}],{duration:1000+Math.random()*900,fill:"forwards"})}}
+ setTimeout(()=>d.remove(),tipo=="meu"?2000:1200);
+}
+const tema=()=>{try{return JSON.parse(localStorage.getItem("pelado_tema"))||{}}catch(e){return{}}};
+function aplicaTema(){
+ if(!document.head)return;let e=document.getElementById("temacss");if(!e||!e.isConnected){e=document.createElement("style");e.id="temacss";document.head.appendChild(e)}
+ const t=tema();e.textContent=(t.letras?`body,.c,button,select,input{color:${t.letras}!important}button.p{color:#06121f!important}`:"")+(t.menus?`button:not(.p),select,input{background:${t.menus}!important}`:"")+(t.fundo?`body{background:${t.fundo}!important}`:"");
+}
+function abaTema(){
+ const t=tema(),grava=x=>{try{localStorage.setItem("pelado_tema",JSON.stringify(x))}catch(e){}aplicaTema()};
+ card(`<b>Aparência</b>`+[["letras","Cor das letras","#e8eeff"],["menus","Cor dos menus","#18223f"],["fundo","Cor do fundo","#070b17"]].map(([k,n,d])=>`<label style="display:block">${n}<input type="color" data-k="${k}" value="${t[k]||d}" style="height:44px"></label>`).join(""));
+ const c=m.lastElementChild;c&&c.querySelectorAll&&c.querySelectorAll("input").forEach(i=>i.oninput=()=>grava({...tema(),[i.dataset.k]:i.value}));
+ btn(t.mudo?"🔇 Som desligado":"🔊 Som ligado",()=>{grava({...tema(),mudo:!t.mudo});ver()});
+ btn("Repor cores",()=>{grava({mudo:t.mudo});ver()});
+}
+aplicaTema();
 function anima(ev){
  if(liveState.skip)return;
- const a=ev.ele?["😡","GOLO SOFRIDO","#b91c1c"]:ev.eu&&!ev.popup?["🎉","GOLO!","#15803d"]:ev.fx=="falta"?["⚠️","FALTA PERIGOSA","#b45309"]:ev.fx=="am"?["🟨","AMARELO","#a16207"]:ev.fx=="vm"?["🟥","VERMELHO","#991b1b"]:null;
+ const a=ev.fx=="falta"?["⚠️","FALTA PERIGOSA","#b45309"]:ev.fx=="am"?["🟨","AMARELO","#a16207"]:ev.fx=="vm"?["🟥","VERMELHO","#991b1b"]:null;
  if(!a)return;const d=document.createElement("div");d.style.cssText=`position:fixed;left:8%;right:8%;top:30%;z-index:99998;pointer-events:none;text-align:center;padding:20px;border-radius:24px;color:#fff;font:800 28px system-ui;background:${a[2]};animation:pop 1s ease forwards`;
  d.innerHTML=`<div style="font-size:64px">${a[0]}</div>${a[1]}`;document.body.appendChild(d);setTimeout(()=>d.remove(),1000);
 }
