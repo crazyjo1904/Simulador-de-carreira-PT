@@ -410,6 +410,16 @@ button:disabled {
   0% { transform: scale(.85) translateY(12px); opacity: 0; }
   100% { transform: scale(1) translateY(0); opacity: 1; }
 }
+
+:root{color-scheme:dark;--relva:#22d3ee;--relva-escura:#0b1226;--relva-clara:#818cf8;--fundo:#070b17;--tinta:#e8eeff;--cartao:#121a30;--amarelo:#a3e635;--amarelo-escuro:#84cc16;--borda:1px solid rgba(129,140,248,.25);--raio:18px;--sombra:0 6px 24px rgba(0,0,0,.4)}
+body{background:radial-gradient(circle at 15% 0,#1e2a5a 0,transparent 45%),radial-gradient(circle at 90% 30%,#0e3b4a 0,transparent 40%),#070b17 fixed;color:var(--tinta)}
+header{background:linear-gradient(120deg,#111b3d,#1d2b64 55%,#0e4f63);border-bottom:1px solid #22d3ee55}
+header::before{display:none}
+.c{background:rgba(18,26,48,.88);border:var(--borda);color:var(--tinta)}
+button,select,input,textarea{background:#18223f;color:#e8eeff;border:1px solid #39487c;border-radius:12px}
+button.p{background:linear-gradient(90deg,#a3e635,#22d3ee);color:#06121f;border:0}
+button.sec{background:transparent;color:#c7d2fe;border-color:#39487c}
+#live{background:#070b17}
 </style>
 </head>
 <body>
@@ -479,7 +489,7 @@ const ZONAS = {
   "Alfarim": ["GD Alfarim"],
   "Lagameças": ["GD Lagameças"]
 };
-const LOJA = {
+const LOJA = {"Recuperação":[["Ginásio em casa",12000],["Fisioterapeuta particular",25000]],
   "Chuteiras": [["Básicas",25],["Intermédias",80],["Profissionais",220],["Elite",450],["Edição especial",900]],
   "Roupa": [["Fato de treino simples",45],["Fato de treino clube",90],["Roupa de marca",1400],["Coleção premium",3200]],
   "Telemóveis": [["Simples",90],["Intermédio",350],["Topo de gama",1200],["Edição limitada",2800]],
@@ -568,6 +578,7 @@ const treino=()=>TREINOS[s.p][s.foco]||TREINOS[s.p][0];
 function ajustaPos(){const l=posicoes();if(!l.includes(s.pos)){s.pos=l.find(x=>GRUPO[x]==s.p)||l[1];s.p=GRUPO[s.pos]}}
 function init() {
   ajustaPos();if(s.foco>3)s.foco=0;
+  if(s.v!==4){s.v=4;if(s.seed){s.jor=0;s.res=[];s.ult=null;s.ep={g:0,a:0,mvp:0,tr:0,am:0,vm:0}}}
   if (!s.at) {
     const n = atrib().length;
     s.at = Array(n).fill(0).map(() => lim(s.q + r(8) - 3));
@@ -587,19 +598,63 @@ function init() {
 
 Object.assign(AF,{"Portalegre":"Arronches e Benfica,Atlético de Arronches,Mosteirense,Portalegrense,Nisa e Benfica,Gafetense,Gavionenses,Eléctrico de Ponte de Sor","Ponta Delgada":"Operário,Santiago FC,Santo António,Sporting Ideal,Vale Formoso,Os Oliveirenses,Benfica Águia,Águia dos Arrifes,Vitória do Pico da Pedra","Angra do Heroísmo":"SC Lusitânia,SC Angrense,SC Praiense,SC Barreiro,Boavista Ribeirinha,JD Lajense","Horta":"FC Madalena,Fayal SC,Vitória do Pico"});
 if(!AF["Setúbal"].includes("Fabril"))AF["Setúbal"]+=",Fabril do Barreiro";
+const MAIS={"Algarve":"Quarteirense,Lusitano VRSA,FC Ferreiras,Armacenenses,CD Odiáxere,Moncarapachense","Angra do Heroísmo":"FC Calheta,GD Velense,SC Guadalupe,Marítimo Graciosa","Aveiro":"SC Alba,Fiães SC,AD Valecambrense,SC Espinho","Beja":"Odemirense,FC Serpa,Vasco da Gama da Vidigueira,CD Almodôvar,Milfontes","Braga":"Brito SC,GD Joane,Dumiense,GD Ronfe","Bragança":"GD Vinhais,CA Macedo de Cavaleiros,Rebordelo,Águia Vimioso","Castelo Branco":"Idanhense,Proença-a-Nova,AD Estação,Pedrógão","Coimbra":"Ançã FC,Marialvas,AD Poiares,Condeixa","Évora":"SC Portel,GD Escouralense,União de Montemor,Monte do Trigo","Guarda":"SC Sabugal,Foz Côa,Aguiar da Beira","Leiria":"GRAP,Ginásio de Alcobaça,Beneditense,Vieirense","Lisboa":"Sintrense,Pêro Pinheiro,UD Vilafranquense,Damaiense","Madeira":"Santacruzense,Portosantense,Pontassolense","Ponta Delgada":"CD Rabo de Peixe,União Micaelense","Porto":"Rebordosa,Aliados de Lordelo,Vila Meã,Padroense","Santarém":"Samora Correia,SL Cartaxo,CD Torres Novas,Abrantes e Benfica","Setúbal":"GD Sesimbra,Moitense,Cercalense,Alcacerense,Palmelense","Viana do Castelo":"Desportivo de Monção,SC Courense,SC Vianense,Neves FC","Vila Real":"Vidago FC,Mondinense,Abambres,Santa Marta","Viseu":"Sampedrense,Carvalhais,GD Resende,Oliveira de Frades"};
+for(const a in MAIS)AF[a]=[...new Set((AF[a]+","+MAIS[a]).split(","))].join(",");
+const clubesAF=a=>[...(a=="Setúbal"?["Vitória de Setúbal"]:[]),...(DIV[a]?divs(a).flat():AF[a].split(","))];
+const DIV={"Setúbal":["Vasco da Gama de Sines,União de Santiago,O Grandolense,Comércio e Indústria,Fabril do Barreiro,FC Barreirense,Alcochetense,Moitense,Palmelense,GD Alfarim,GD Sesimbra,Pescadores,Seixal Clube 1925,Charneca de Caparica","Estrela de Santo André,JD Melidense,Os Pelezinhos,Os Amarelos,GD Lagameças,Cercalense,Alcacerense,Paio Pires,Quinta do Conde,Zambujalense,Samouquense,Almada AC,Arrentela,Águas de Moura"],
+"Algarve":["Armacenenses,Carvoeiro United,Esperança de Lagos,FC Ferreiras,Louletano,Lusitano VRSA,Moncarapachense,CD Odiáxere,Olhanense,Portimonense B,Quarteirense,Silves FC","Guia FC,GD Lagoa,Imortal,Juventude Campinense,4 ao Cubo,Castromarinense,Culatrense,Bensafrim,Aljezurense,Almancilense,FC São Luís,Marítimo Olhanense"],
+"Lisboa":["AD Oeiras,Murteirense,Atlético Povoense,Olivais e Moscavide,Ericeirense,Futebol Benfica,GD Vialonga,GDS Cascais,GS Loures,Lourinhanense,Palmense,Sacavenense,Lourel,Mucifalense","Sintrense,Pêro Pinheiro,UD Vilafranquense,Damaiense,Santa Iria,Leões de Porto Salvo,Alta de Lisboa,Algés,Linda-a-Velha,Carcavelos,Almargense,Alhandra"],
+"Porto":["Leça FC,Rebordosa,Aliados de Lordelo,AD Lousada,Vila Meã,Padroense,SC Rio Tinto,Pedrouços AC,Freamunde,Avintes,Infesta,FC Foz,Gondomar,Salgueiros","Valadares Gaia,Canidelo,Oliveira do Douro,Grijó,Perosinho,Alpendorada,FC Lixa,Ermesinde 1936,Valonguense,Nogueirense,Sobrado,São Pedro da Cova"]};
+const divs=a=>s&&s.divs&&s.divs[a]||DIV[a].map(x=>x.split(","));
+const doClube=(a,c)=>divs(a).find(l=>l.includes(c))||divs(a)[1];
+function sobeDesce(){const j=s.jor;s.jor=99;s.divs=s.divs||{};for(const a in DIV){const[x,y]=divs(a).map((l,i)=>tabela({nome:"Distrital AF "+a+" "+(i+1)+".ª",teams:[...l],base:i?33:39}).map(q=>q.n));s.divs[a]=[[...x.slice(0,-2),...y.slice(0,2)],[...y.slice(2),...x.slice(-2)]]}s.jor=j}
+const nome=k=>["João","Tiago","Rui","Diogo","André","Miguel","Pedro","Bruno","Fábio","Gonçalo","Rafael","Nuno","David","Hugo"][Math.floor(hash(k+"a")*14)]+" "+["Silva","Santos","Ferreira","Pereira","Oliveira","Costa","Rodrigues","Martins","Sousa","Gomes","Lopes","Marques","Alves","Pinto"][Math.floor(hash(k+"b")*14)];
+const plantel=t=>Array.from({length:11},(_,i)=>nome(s.seed+t+i));
+const DERBIS=["Estrela de Santo André|JD Melidense","Estrela de Santo André|União de Santiago","Estrela de Santo André|Vasco da Gama de Sines","União de Santiago|Vasco da Gama de Sines","O Grandolense|União de Santiago","FC Barreirense|Fabril do Barreiro","Juventude de Évora|Lusitano de Évora"];
+const derbi=(a,b)=>DERBIS.some(d=>d.split("|").includes(a)&&d.split("|").includes(b));
+const QUIZ=("Capital da Austrália?|Camberra|Sydney|Melbourne;Quanto é 7×8?|56|54|64;Quem escreveu Os Lusíadas?|Camões|Pessoa|Eça;Maior oceano?|Pacífico|Atlântico|Índico;Ano da Revolução dos Cravos?|1974|1976|1968;Planeta mais próximo do Sol?|Mercúrio|Vénus|Marte;Símbolo químico da água?|H2O|CO2|O2;Rio que passa em Lisboa?|Tejo|Douro|Sado;Quantos lados tem um hexágono?|6|5|8;Capital do Canadá?|Otava|Toronto|Montreal;Metade de 3/4?|3/8|1/4|3/2;Primeiro rei de Portugal?|D. Afonso Henriques|D. Dinis|D. João I;Órgão que bombeia o sangue?|Coração|Fígado|Pulmão;Continente do Egito?|África|Ásia|Europa;Plural de cidadão?|Cidadãos|Cidadões|Cidadães;Ponto mais alto de Portugal?|Pico|Serra da Estrela|Gerês").split(";").map(q=>q.split("|"));
+const EVENTOS=[["Os amigos convidam-te para uma festa na véspera do jogo.",["Vou à festa",{st:-20,conf:-3,fama:2}],["Fico a descansar",{st:10}]],["Um colega está em baixo.",["Fico a falar com ele",{conf:8,st:-5}],["Vou para casa",{st:5,conf:-2}]],["A rádio local quer entrevistar-te.",["Aceito",{fama:4}],["Recuso",{conf:2}]],["Há teste amanhã e treino extra hoje.",["Estudo",{nota:2}],["Treino",{conf:4,nota:-2}]],["Almoço de família no domingo.",["Vou",{st:12}],["Vou correr",{st:-8,conf:3}]],["O mister pede-te para jogar fora da tua posição.",["Aceito",{conf:8,st:-5}],["Recuso",{conf:-8}]]];
+const AGENTES=[["Zé do Bairro",5,1.05],["Marta Lopes",8,1.12],["Global Stars",10,1.22]];
+function fase3(){
+ if(s.conf===undefined)Object.assign(s,{conf:50,nota:12,ag:null,quiz:null,feitos:0,evento:null,acordo:null,rival:null});
+ if(!s.rival){const o=clubesAF(s.af).filter(c=>c!=s.clube&&!GRANDES.includes(c));s.rival={n:nome(s.seed+"rival"),c:o[r(o.length)]||"Vizinhos FC",q:s.q+2,g:0}}
+}
+function depoisJogo(gm){
+ fase3();const n=cal(lig()).length,x=cal(lig())[s.jor-1].find(q=>q.includes(s.clube));
+ s.conf=Math.max(0,Math.min(100,s.conf+(gm?4:r(3)-1)));
+ s.st=Math.min(100,s.st+(s.bens.includes("Fisioterapeuta particular")?5:0)+(s.bens.includes("Ginásio em casa")?3:0));
+ if(x&&derbi(...x)){const u=s.res[s.jor-1],em=u[0]==s.clube;if((em?u[2]-u[3]:u[3]-u[2])>0){s.fama+=3;s.diario.push(`${s.idade} anos: vitória no dérbi ${u[0]} ${u[2]}-${u[3]} ${u[1]}.`)}}
+ if(s.idade<=17&&s.feitos<3&&!s.quiz&&s.jor>=Math.floor(n*[.2,.5,.8][s.feitos])){s.feitos++;const b=[...QUIZ].sort(()=>Math.random()-.5).slice(0,5);s.quiz={i:0,ok:0,q:b.map(q=>({p:q[0],c:q[1],o:q.slice(1).sort(()=>Math.random()-.5)}))}}
+ if(!s.evento&&r(100)<20)s.evento=r(EVENTOS.length);
+ if(s.jor==Math.floor(n/2)&&s.idade>=9&&!s.acordo&&s.g+s.mvp>2&&r(100)<35){const c=lig(),m=clubesAF(s.af).filter(t=>t!=s.clube&&ovr(t,c)>ovr(s.clube,c));if(m.length)s.convite=m[r(m.length)]}
+}
+function fimFase3(ev){
+ fase3();s.feitos=0;s.quiz=null;sobeDesce();
+ if(s.acordo){s.clube=s.acordo;s.acordo=null;ev.push("Mudaste para o "+s.clube+".")}s.convite=null;
+ const R=s.rival;R.q=Math.min(95,R.q+(s.idade<28?r(6):-r(3)));R.g+=r(12);
+ if(s.ag){s.d-=Math.round((s.sal||0)*AGENTES[s.ag-1][1]/100)}
+}
+function cartoesFase3(){
+ fase3();
+ if(s.quiz){const Q=s.quiz,q=Q.q[Q.i];card(`<b>Teste da escola ${Q.i+1}/5</b><br>${q.p}`);q.o.forEach(o=>btn(o,()=>{if(o===q.c)Q.ok++;if(++Q.i==5){const bom=Q.ok>=3;s.nota=Math.max(0,Math.min(20,s.nota+(bom?2:-3)));s.msg=`Acertaste ${Q.ok}/5. `+(bom?"Os teus pais estão contentes.":"Nota baixa: perdes confiança do mister.");if(!bom)s.conf=Math.max(0,s.conf-8);s.quiz=null}go()}))}
+ if(s.evento!==null){const e=EVENTOS[s.evento];card(e[0]);e.slice(1).forEach(([t,f])=>btn(t,()=>{for(const k in f)s[k]=Math.max(0,Math.min(k=="nota"?20:k=="fama"?999:100,s[k]+f[k]));s.evento=null;go()}))}
+ if(s.convite){card("Convite do "+esc(s.convite)+" para a próxima época.");btn("Aceitar",()=>{s.acordo=s.convite;s.convite=null;s.msg="Acordo fechado: mudas no fim da época.";go()},true);btn("Recusar",()=>{s.convite=null;go()})}
+ if(s.idade>=16&&!s.ag){card("Escolhe um empresário (comissão sobre o salário)");AGENTES.forEach((a,i)=>btn(`${a[0]} (${a[1]}%)`,()=>{s.ag=i+1;go()}))}
+ card(`<b>Balneário</b> ${s.conf}/100${s.conf>=80?" · és o capitão":""}<br>${s.idade<=17?`Escola: ${s.nota}/20<br>`:""}${s.ag?"Empresário: "+AGENTES[s.ag-1][0]+"<br>":""}Rival: ${esc(s.rival.n)} (${esc(s.rival.c)}), overall ${s.rival.q} vs ${s.q}, golos ${s.rival.g} vs ${s.g}`);
+}
 const L=x=>x.split(",");
-const NAC=[null,L("Camacha,CDC Montalegre,Fazendense,Alcochetense,Amora FC,Aljustrelense,Castro Daire,AD Limianos,Benfica e Castelo Branco,GD Bragança"),L("Paços de Ferreira,Oliveirense,Atlético CP,Varzim,Trofense,AD Fafe,SC Covilhã,SC Braga B"),L("Académica,AFS,Amarante,Benfica B,Chaves,Farense,Felgueiras,Penafiel,Tondela,Leixões"),L("Benfica,FC Porto,Sporting,SC Braga,Vitória de Guimarães,Famalicão,Rio Ave,Santa Clara,Alverca,Nacional,Estoril,Estrela da Amadora"),L("Real Madrid,Barcelona,Arsenal,Manchester City,Liverpool,Juventus,AC Milan,Chelsea")];
-const FORTE={Benfica:83,"FC Porto":83,Sporting:84,"SC Braga":77,"Vitória de Guimarães":73,"Famalicão":71};
+const NAC=[null,L("Vitória de Setúbal,Camacha,CDC Montalegre,Fazendense,Alcochetense,Amora FC,Aljustrelense,Castro Daire,AD Limianos,Benfica e Castelo Branco,GD Bragança"),L("Paços de Ferreira,Oliveirense,Atlético CP,Varzim,Trofense,AD Fafe,SC Covilhã,SC Braga B"),L("Académica,AFS,Amarante,Benfica B,Chaves,Farense,Felgueiras,Penafiel,Tondela,Leixões"),L("Benfica,FC Porto,Sporting,SC Braga,Vitória de Guimarães,Famalicão,Rio Ave,Santa Clara,Alverca,Nacional,Estoril,Estrela da Amadora"),L("Real Madrid,Barcelona,Arsenal,Manchester City,Liverpool,Juventus,AC Milan,Chelsea")];
+const FORTE={"Vitória de Setúbal":56,Benfica:83,"FC Porto":83,Sporting:84,"SC Braga":77,"Vitória de Guimarães":73,"Famalicão":71};
 const hash=t=>{let x=2166136261;for(const c of t)x=Math.imul(x^c.charCodeAt(0),16777619);x^=x>>>15;x=Math.imul(x,2246822507);return((x^x>>>13)>>>0)/4294967296};
 function comps(){
  const nat=[1,2,3,4,5].map(n=>({nome:NIV[n],teams:[...NAC[n]],base:[0,50,58,64,73,84][n]}));
- const dist=Object.keys(AF).map(a=>({nome:"Distrital AF "+a,teams:AF[a].split(","),base:37}));
+ const dist=Object.keys(AF).flatMap(a=>DIV[a]?divs(a).map((l,i)=>({nome:"Distrital AF "+a+" "+(i+1)+".ª",teams:[...l],base:i?33:39})):[{nome:"Distrital AF "+a,teams:AF[a].split(","),base:37}]);
  return[...dist,...nat];
 }
 function lig(){
  let c;
- if(s.idade<18)c={nome:escalao(s.idade)+(s.grande?" (elite)":" AF "+s.af),teams:s.grande?[...GRANDES]:AF[s.af].split(","),base:12+3.5*(s.idade-6),jovem:1};
- else c=comps().find(x=>x.nome==(s.niv?NIV[s.niv]:"Distrital AF "+s.af));
+ if(s.idade<18)c={nome:escalao(s.idade)+(s.grande?" (elite)":" AF "+s.af),teams:s.grande?[...GRANDES]:DIV[s.af]?[...doClube(s.af,s.clube)]:clubesAF(s.af),base:12+3.5*(s.idade-6),jovem:1};
+ else{const l=comps();c=s.niv?l.find(x=>x.nome==NIV[s.niv]):l.find(x=>x.nome.startsWith("Distrital AF "+s.af)&&x.teams.includes(s.clube))||l.filter(x=>x.nome.startsWith("Distrital AF "+s.af)).pop()}
  if(!c.teams.includes(s.clube))c.teams.push(s.clube);
  return c;
 }
@@ -607,7 +662,7 @@ const ovr=(t,c)=>Math.round(c.jovem?c.base+(GRANDES.includes(t)?10:hash(t)*10-5)
 function cal(c){
  const a=[...c.teams];if(a.length%2)a.push(null);const n=a.length,v=[];
  for(let k=0;k<n-1;k++){const j=[];for(let i=0;i<n/2;i++){const x=a[i],y=a[n-1-i];if(x&&y)j.push(k%2?[y,x]:[x,y])}v.push(j);a.splice(1,0,a.pop())}
- let t=[...v,...v.map(j=>j.map(([x,y])=>[y,x]))];while(t.length<10)t=t.concat(t);return t;
+ let t=a.length>10?v:[...v,...v.map(j=>j.map(([x,y])=>[y,x]))];while(t.length<10)t=t.concat(t);return t;
 }
 function placar(d,rnd){
  const a=Math.abs(d),f=Math.min(.9,.37+.028*a),e=Math.max(.06,.26-.006*a),forte=d>=0?f:1-f-e,x=rnd();
@@ -635,7 +690,7 @@ function competicoes(sel){
  m.innerHTML=`<select id="cp">${todas.map((x,i)=>`<option value="${i}"${i==(sel||0)?" selected":""}>${x.nome}</option>`).join("")}</select>`;
  $("cp").onchange=e=>competicoes(+e.target.value);
  btn("Voltar",ver,true);
- card("Classificação"+htab(tabela(c))+"Força: "+c.teams.map(t=>esc(t)+" "+ovr(t,c)).join(", "));
+ card("Plantéis"+c.teams.map(t=>`<details><summary>${esc(t)}</summary>${plantel(t).join(", ")}</details>`).join(""));card("Classificação"+htab(tabela(c))+"Força: "+c.teams.map(t=>esc(t)+" "+ovr(t,c)).join(", "));
  card(v.map((j,k)=>`<details${k==Math.min(s.jor,v.length-1)?" open":""}><summary>Jornada ${k+1}${k<s.jor?"":" (por jogar)"}</summary>${k<s.jor?jogos(c,k,meu).map(x=>linha(x)).join("<br>"):j.map(x=>linha(x,0)).join("<br>")}</details>`).join(""));
  if(s.anterior&&!sel)card("Época anterior: "+esc(s.anterior.nome)+htab(s.anterior.t));
 }
@@ -695,7 +750,7 @@ function terminarLive(resultado) {
   s.st = res.stFinal;
   s.ultimoRelato = res.relato;
   s.msg = res.msg;
-  regista(liveState.scoreEu,liveState.scoreAdv);
+  regista(liveState.scoreEu,liveState.scoreAdv);depoisJogo(res.g);
   if(res.g&&s.g==res.g)s.diario.push(`${s.idade} anos: primeiro golo, pelo ${s.clube}.`);
   if (s.jor >= N()) fim();
   go();
@@ -774,18 +829,22 @@ function iniciarLive(treina) {
   }
 
   const c=lig(),meu=ovr(s.clube,c);
-  let[gEq,gAdv]=placar(meu+(s.q-meu)*.3-ovr(adversario,c)+(casa?2:-2),Math.random);
+  let[gEq,gAdv]=placar(meu+(s.q-meu)*.3+((s.conf??50)-50)/20-ovr(adversario,c)+(casa?2:-2),Math.random);
   gEq=Math.max(gEq,golosAlvo+assistAlvo);
   const fimMeu=Math.min(lesaoEvento?lesaoEvento.min:91,vmAlvo?60+r(30):91);
   const ad=(min,tipo,txt,x={})=>eventos.push({min,tipo,txt,...x}),meuMin=()=>1+r(fimMeu-1),n=esc(s.n),av=esc(adversario);
+  const eq=plantel(meuClube),rv=plantel(adversario),um=a=>a[r(a.length)];
   for(let i=0;i<golosAlvo;i++)ad(meuMin(),"golo",`<span class="golo">⚽ GOLO!</span> ${n} marca de ${["finalização","cabeceamento","remate de longe","penálti"][r(4)]}!`,{popup:"golo",popupTxt:"⚽ GOLO!",eu:1});
   for(let i=0;i<assistAlvo;i++)ad(meuMin(),"assist",`<span class="assist">🅰️ Assistência</span> de ${n}, e é golo!`,{eu:1});
-  for(let i=golosAlvo+assistAlvo;i<gEq;i++)ad(1+r(90),"chave",`Golo do ${esc(meuClube)}.`,{eu:1});
-  for(let i=0;i<gAdv;i++)ad(1+r(90),"chave",`Golo do ${av}.`,{ele:1});
-  const frases=[`${n} pede a bola e toca simples.`,`${n} pressiona a saída adversária.`,`Grande ambiente na bancada.`,`O mister grita indicações a ${n}.`,`Bola dividida a meio-campo.`,`${av} troca a bola sem pressa.`,`Cruzamento largo, sai pela linha de fundo.`,`Boa combinação no meio-campo.`,`O ${av} pressiona alto.`,`Remate perigoso defendido.`,`Canto a favor do ${esc(meuClube)}.`,`Falta perigosa perto da área.`];
-  const jogada={[GR]:`Grande defesa de ${n}!`,[D]:`${n} corta no momento certo.`,[M]:`${n} roda e lança o ataque.`,[A]:`${n} arranca e ganha a linha.`}[s.p];
-  for(let min=3;min<90;min+=4)ad(min+r(3),"chave",r(4)?frases[r(frases.length)]:jogada);
-  ad(1,"chave",`Apita o árbitro, começa o ${esc(meuClube)} x ${av}.`);ad(45,"chave","Intervalo.");ad(90,"chave","Fim do jogo.");
+  for(let i=golosAlvo+assistAlvo;i<gEq;i++)ad(1+r(90),"chave",um([`Golo de ${um(eq)}!`,`${um(eq)} cabeceia para o fundo!`,`Bomba de ${um(eq)}, é golo!`,`${um(eq)} só teve de encostar.`]),{eu:1});
+  for(let i=0;i<gAdv;i++)ad(1+r(90),"chave",um([`Golo do ${av}, marca ${um(rv)}.`,`${um(rv)} não perdoa. Golo do ${av}.`,`Desvio infeliz e marca o ${av}.`]),{ele:1});
+  
+  const baralho=[`${n} pede a bola e toca simples.`,`${n} pressiona a saída adversária.`,`Grande ambiente na bancada.`,`O mister grita indicações a ${n}.`,`Bola dividida a meio-campo.`,`${av} troca a bola sem pressa.`,`Cruzamento largo, sai pela linha de fundo.`,`${um(eq)} tira dois do caminho.`,`${um(eq)} remata por cima.`,`Que corte de ${um(rv)}!`,`${um(rv)} isola-se, mas está fora de jogo.`,`Lançamento longo para a área do ${av}.`,`${um(eq)} e ${um(eq)} fazem uma bela tabela.`,`Bola ao poste do ${av}!`,`Susto! ${um(rv)} acerta na barra.`,`O árbitro manda jogar, a bancada protesta.`,`Levanta-se vento e a bola ganha vida própria.`,`${n} ganha um canto com muita garra.`,`Um senhor na bancada já sabe tudo de tática.`,`${um(rv)} trava ${um(eq)} em falta.`,`O guarda-redes agarra com segurança.`,`Jogo partido, ataques de um lado e do outro.`,`${n} recua para ajudar a defender.`,`Alívio para a mata, há que ir buscar outra bola.`,`O ${esc(meuClube)} sobe as linhas.`,`Cãibras para ${um(rv)}, o jogo para.`].sort(()=>Math.random()-.5);
+  const jogada={[GR]:[`Grande defesa de ${n}!`,`${n} sai aos pés do avançado.`,`${n} voa e desvia para canto.`],[D]:[`${n} corta no momento certo.`,`${n} limpa de cabeça.`,`Desarme limpo de ${n}.`],[M]:[`${n} roda e lança o ataque.`,`Passe a rasgar de ${n}!`,`${n} recupera e respira o jogo.`],[A]:[`${n} arranca e ganha a linha.`,`${n} finta um e remata!`,`${n} desmarca-se entre os centrais.`]}[s.p];
+  for(let min=3;min<90;min+=4)ad(min+r(3),"chave",r(4)&&baralho.length?baralho.pop():um(jogada));
+  if(derbi(meuClube,adversario))ad(2,"chave","É dérbi! Ninguém quer perder este.");
+  if(s.rival&&s.rival.c===adversario)ad(5,"chave",`Do outro lado está ${esc(s.rival.n)}, o teu rival.`);
+  ad(1,"chave",um([`Apita o árbitro, começa o ${esc(meuClube)} x ${av}.`,`Bola a rolar: ${esc(meuClube)} contra ${av}!`]));ad(45,"chave","Intervalo.");ad(90,"chave","Fim do jogo.");
   if(fimMeu>12&&Math.random()<(s.p===GR?.25:s.p===D?.08:.25))ad(8+r(fimMeu-9),"pen",s.p===GR?`Penálti para o ${av}!`:`Penálti! ${n} pega na bola.`);
   if(amAlvo)ad(meuMin(),"cartao-a",`<span class="cartao-a">🟨 Cartão amarelo</span> para ${n}.`,{popup:"cartao-a",popupTxt:"🟨 AMARELO"});
   if(vmAlvo)ad(fimMeu,"cartao-v",`<span class="cartao-v">🟥 Cartão vermelho</span> para ${n}!`,{popup:"cartao-v",popupTxt:"🟥 VERMELHO"});
@@ -811,7 +870,7 @@ function iniciarLive(treina) {
   $("live-popup").innerHTML = "";
   $("live").classList.remove("hidden");
 
-  liveState.start = Date.now(); liveState.pausa = false;
+  liveState.t = 0; liveState.ult = Date.now(); liveState.pausa = false;
 
   const tick = () => {
     if (liveState.pausa) return;
@@ -823,7 +882,8 @@ function iniciarLive(treina) {
       finalizarMatch();
       return;
     }
-    const elapsed = Date.now() - liveState.start;
+    const agora = Date.now(); liveState.t += (agora - liveState.ult) * (s.vel || 1); liveState.ult = agora;
+    const elapsed = liveState.t;
     const min = Math.min(90, Math.floor(elapsed / 1000));
     liveState.minAtual = min;
     $("live-min").textContent = min + "'";
@@ -873,7 +933,7 @@ function iniciarLive(treina) {
       ev.txt += " " + txt;
       adicionarEventoLive(ev.min, txt, golo ? "golo" : "chave");
       placarLive();
-      if (caixa) { caixa.remove(); liveState.start += Date.now() - liveState.parou; liveState.pausa = false; }
+      if (caixa) { caixa.remove(); liveState.ult = Date.now(); liveState.pausa = false; }
     };
     if (liveState.skip) return marca(r(6));
     liveState.pausa = true; liveState.parou = Date.now();
@@ -931,6 +991,10 @@ function iniciarLive(treina) {
   }
 
   $("live-skip").onclick = () => { liveState.skip = true; };
+  const sk=$("live-skip");let vb=$("live-vel");
+  if(!vb||!vb.isConnected){vb=document.createElement("button");vb.id="live-vel";vb.style.cssText="max-width:200px;margin:0 auto 8px;background:#22d3ee;color:#06121f;border:0";if(sk.before)sk.before(vb)}
+  const rotulo=()=>vb.textContent=`Velocidade ${s.vel||1}x`;rotulo();
+  vb.onclick=()=>{s.vel={1:2,2:4,4:8}[s.vel||1]||1;rotulo();save()};
   liveTimer = setInterval(tick, 200);
   tick();
 }
@@ -995,6 +1059,7 @@ function fim() {
   }
 
   s.diario.push(`${i} anos, ${s.clube}: ${pos}.º lugar. ${ev.filter(x=>!x.startsWith("Recebeste")).join(" ")}`);
+  fimFase3(ev);
   s.idade++; s.jor = 0; s.res = [];
   s.ep = { g: 0, a: 0, mvp: 0, tr: 0, am: 0, vm: 0 };
   s.prop = s.ad = null; s.ultimoRelato = null;
@@ -1149,6 +1214,8 @@ function ver() {
   if(j){if(s.ult&&s.jor)card("<b>Última jornada</b><br>"+s.ult.map(x=>linha(x)).join("<br>"));
     const c=lig();card(`<b>Classificação · ${c.nome}</b> (a tua equipa: ${ovr(s.clube,c)})`+htab(tabela(c)));
     btn("🏆 Competições",()=>competicoes(0),false,"sec")}
+  if(j)cartoesFase3();
+  if(s.fase=="fim")btn("Terminar o jogo",()=>{m.innerHTML="";card(`<b>Fim de carreira</b><br>${esc(s.n)}: ${s.j} jogos, ${s.g} golos, ${s.t} títulos.<br>Pontuação: ${s.g*2+s.t*50+s.mvp*5+s.fama}`);btn("Voltar",ver)},true);
   card("<b>Diário</b><br>"+(s.diario.slice(-8).reverse().map(esc).join("<br>")||"Ainda em branco"));
   btn("💾 Guardar e exportar",dados,false,"sec");
   if (j) {
@@ -1167,8 +1234,8 @@ function ver() {
     $("f").onchange = e => { s.foco = +e.target.value; save(); };
     $("ps").onchange = e => { s.pos = e.target.value; if (GRUPO[s.pos] !== s.p) { s.p = GRUPO[s.pos]; s.foco = 0; } media(); go(); };
     const podeJogar = !s.les && !s.susp;
-    btn("⚽ Ir ao treino e jogar (90s)", () => { if (podeJogar) iniciarLive(true); else go(); }, true);
-    btn("😴 Descansar e jogar (90s)", () => { if (podeJogar) iniciarLive(false); else go(); }, false, "sec");
+    btn("⚽ Ir ao treino e jogar", () => { if (podeJogar) iniciarLive(true); else go(); }, true);
+    btn("😴 Descansar e jogar", () => { if (podeJogar) iniciarLive(false); else go(); }, false, "sec");
     btn("⏩ Simular resto da época (rápido)", () => {
       s.cal=gerarCalendario();const tot=N();
       do {
@@ -1207,13 +1274,9 @@ function ver() {
     ops.forEach((t, i) => btn(t, () => gerir(i)));
   }
 
-  if (j && !s.jor && !s.niv && PERTO.includes(s.clube)) {
-    PERTO.filter(c => c != s.clube).forEach(c =>
-      btn("Mudar para " + c, () => {
-        s.clube = c; s.msg = "Agora jogas no " + c + ".";
-        s.cal = gerarCalendario(); go();
-      }, false, "sec")
-    );
+  if (j && !s.jor && s.idade <= 14) {
+    m.insertAdjacentHTML("beforeend", `<label>Mudar de clube (até aos 14, no início da época)<select id="mc"><option value="">Ficar no ${esc(s.clube)}</option>${opts(clubesAF(s.af).filter(c=>c!==s.clube&&!GRANDES.includes(c)&&c!=="Vitória de Setúbal"))}</select></label>`);
+    $("mc").onchange = e => { if (!e.target.value) return; s.clube = e.target.value; s.grande = 0; s.msg = "Agora jogas no " + esc(s.clube) + "."; s.diario.push(`${s.idade} anos: mudança para o ${s.clube}.`); go(); };
   }
 
   if (j && s.teste && !s.jor) {
@@ -1247,16 +1310,11 @@ function inicio() {
     <label>Posição<select id="p">${opts(["Pivô","Ala","Fixo","Guarda-redes"])}</select></label>
     <label>Altura em adulto (cm)<input id="h" type="number" min="155" max="205" value="178"></label>
     <label>Associação<select id="a">${opts(Object.keys(AF))}</select></label>
-    <label id="lz">Onde vives<select id="z">${opts(Object.keys(ZONAS))}</select></label>
     <label>Clube<select id="c"></select></label>
   </div>`;
-  const a = $("a"), z = $("z"), c = $("c");
-  const f = () => {
-    const st = a.value === "Setúbal";
-    $("lz").hidden = !st;
-    c.innerHTML = opts(st ? ZONAS[z.value] : AF[a.value].split(","));
-  };
-  a.value = "Setúbal"; a.onchange = z.onchange = f; f();
+  const a = $("a"), c = $("c");
+  const f = () => { c.innerHTML = opts(clubesAF(a.value)); };
+  a.value = "Setúbal"; a.onchange = f; f();
   btn("Começar aos 6 anos ⚽", () => {
     s = {
       n: $("n").value.trim() || "Craque", p: GRUPO[$("p").value], pos: $("p").value,
