@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="0.3.0">
 <title>Do pelado ao topo</title>
 <style>
 :root {
@@ -614,7 +614,7 @@ const nome=k=>["João","Tiago","Rui","Diogo","André","Miguel","Pedro","Bruno","
 const plantel=t=>Array.from({length:11},(_,i)=>nome(s.seed+t+i));
 const DERBIS=["Estrela de Santo André|JD Melidense","Estrela de Santo André|União de Santiago","Estrela de Santo André|Vasco da Gama de Sines","União de Santiago|Vasco da Gama de Sines","O Grandolense|União de Santiago","FC Barreirense|Fabril do Barreiro","Juventude de Évora|Lusitano de Évora"];
 const derbi=(a,b)=>DERBIS.some(d=>d.split("|").includes(a)&&d.split("|").includes(b));
-const QUIZ=("Capital da Austrália?|Camberra|Sydney|Melbourne;Quanto é 7×8?|56|54|64;Quem escreveu Os Lusíadas?|Camões|Pessoa|Eça;Maior oceano?|Pacífico|Atlântico|Índico;Ano da Revolução dos Cravos?|1974|1976|1968;Planeta mais próximo do Sol?|Mercúrio|Vénus|Marte;Símbolo químico da água?|H2O|CO2|O2;Rio que passa em Lisboa?|Tejo|Douro|Sado;Quantos lados tem um hexágono?|6|5|8;Capital do Canadá?|Otava|Toronto|Montreal;Metade de 3/4?|3/8|1/4|3/2;Primeiro rei de Portugal?|D. Afonso Henriques|D. Dinis|D. João I;Órgão que bombeia o sangue?|Coração|Fígado|Pulmão;Continente do Egito?|África|Ásia|Europa;Plural de cidadão?|Cidadãos|Cidadões|Cidadães;Ponto mais alto de Portugal?|Pico|Serra da Estrela|Gerês").split(";").map(q=>q.split("|"));
+const QUIZ=("Capital da Austrália?|Camberra|Sydney|Melbourne;Quanto é 7×8?|56|54|64;Quem escreveu Os Lusíadas?|Luís de Camões|Fernando Pessoa|Eça de Queirós;Qual é o maior oceano?|Pacífico|Atlântico|Índico;Em que ano ocorreu a Revolução dos Cravos?|1974|1976|1968;Qual é o planeta mais próximo do Sol?|Mercúrio|Vénus|Marte;Qual é a fórmula química da água?|H2O|CO2|O2;Que rio atravessa Lisboa?|Tejo|Douro|Sado;Quantos lados tem um hexágono?|6|5|8;Capital do Canadá?|Otava|Toronto|Montreal;Quanto é metade de 3/4?|3/8|1/4|3/2;Quem foi o primeiro rei de Portugal?|D. Afonso Henriques|D. Dinis|D. João I;Que órgão bombeia o sangue?|Coração|Fígado|Pulmão;Em que continente fica o Egito?|África|Ásia|Europa;Qual é o plural de cidadão?|Cidadãos|Cidadões|Cidadães;Qual é o ponto mais alto de Portugal?|Montanha do Pico|Serra da Estrela|Pico Ruivo;Qual é a capital de Espanha?|Madrid|Barcelona|Sevilha;Quantos minutos tem uma hora e meia?|90|60|120;Qual é o maior mamífero do mundo?|Baleia-azul|Elefante-africano|Girafa;Que gás as plantas absorvem na fotossíntese?|Dióxido de carbono|Oxigénio|Azoto;Qual é a moeda oficial do Japão?|Iene|Won|Yuan;Em que país fica a cidade do Porto?|Portugal|Espanha|Brasil;Quantos jogadores tem uma equipa de futebol em campo no início do jogo?|11|10|12;Quanto vale um golo no futebol?|1|2|3;Que cartão representa uma expulsão no futebol?|Vermelho|Amarelo|Azul;Qual é a duração regulamentar de um jogo sénior de futebol, sem descontos e prolongamento?|90 minutos|80 minutos|100 minutos;Qual é a capital da Itália?|Roma|Milão|Nápoles;Que instrumento mede a temperatura?|Termómetro|Barómetro|Anemómetro;Qual é o resultado de 12 ao quadrado?|144|124|24;Quantos centímetros tem um metro?|100|10|1000;Qual é o maior continente em área?|Ásia|África|Europa;Que animal é conhecido como o rei da selva?|Leão|Tigre|Leopardo;Qual é o oceano que banha a costa oeste de Portugal?|Atlântico|Pacífico|Índico;Em que direção nasce o Sol?|Este|Oeste|Norte;Qual é o símbolo químico do ouro?|Au|Ag|Fe;Quem pintou a Mona Lisa?|Leonardo da Vinci|Pablo Picasso|Vincent van Gogh;Qual é a capital da Alemanha?|Berlim|Munique|Hamburgo;Quantos segundos tem um minuto?|60|100|30;Qual destes é um número primo?|13|15|21;Qual é o estado da água a 0 °C, em condições normais, no ponto de congelação?|Sólido|Gasoso|Plasma;Que seleção venceu o Euro 2016?|Portugal|França|Alemanha;Qual é o nome do estádio do Benfica?|Estádio da Luz|Estádio do Dragão|Estádio José Alvalade;Qual é a capital da Grécia?|Atenas|Esparta|Salónica;Que planeta é conhecido como planeta vermelho?|Marte|Júpiter|Saturno;Quantas cores tem o arco-íris na descrição tradicional?|7|5|9;Qual é o resultado de 15% de 200?|30|15|45;Qual é o idioma oficial do Brasil?|Português|Espanhol|Francês;Que parte da planta absorve normalmente água do solo?|Raiz|Flor|Folha;Qual é o maior deserto quente do mundo?|Saara|Gobi|Kalahari;Em que ano Portugal aderiu à então Comunidade Económica Europeia?|1986|1992|1974;Quantos lados tem um triângulo?|3|4|5;Qual é a capital da Irlanda?|Dublin|Cork|Galway;Que metal é líquido à temperatura ambiente?|Mercúrio|Ferro|Cobre;Qual é o nome do processo pelo qual a água passa de líquido a vapor?|Evaporação|Condensação|Solidificação;Qual é o primeiro mês do ano?|Janeiro|Março|Dezembro;Que equipa portuguesa é conhecida como os dragões?|FC Porto|Benfica|Sporting;Qual é a unidade básica de massa no Sistema Internacional?|Quilograma|Litro|Metro").split(";").map(q=>q.split("|"));
 const EVENTOS=[["Os amigos convidam-te para uma festa na véspera do jogo.",["Vou à festa",{st:-20,conf:-3,fama:2}],["Fico a descansar",{st:10}]],["Um colega está em baixo.",["Fico a falar com ele",{conf:8,st:-5}],["Vou para casa",{st:5,conf:-2}]],["A rádio local quer entrevistar-te.",["Aceito",{fama:4}],["Recuso",{conf:2}]],["Há teste amanhã e treino extra hoje.",["Estudo",{nota:2}],["Treino",{conf:4,nota:-2}]],["Almoço de família no domingo.",["Vou",{st:12}],["Vou correr",{st:-8,conf:3}]],["O mister pede-te para jogar fora da tua posição.",["Aceito",{conf:8,st:-5}],["Recuso",{conf:-8}]],
 ["Um colega mais experiente chama-te para treinar combinações depois do treino.",["Fico a trabalhar com ele",{relColegas:5,st:-7}],["Vou descansar",{st:5}]],
 ["Um colega critica uma decisão tua no último jogo.",["Converso com ele e esclareço tudo",{relColegas:4,conf:2}],["Respondo de forma brusca",{relColegas:-6,conf:-1}]],
@@ -641,7 +641,7 @@ function depoisJogo(gm){
  s.conf=Math.max(0,Math.min(100,s.conf+(gm?4:r(3)-1)));
  s.st=Math.min(100,s.st+(s.bens.includes("Fisioterapeuta particular")?5:0)+(s.bens.includes("Ginásio em casa")?3:0));
  if(x&&derbi(...x)){const u=s.res[s.jor-1],em=u[0]==s.clube;if((em?u[2]-u[3]:u[3]-u[2])>0){s.fama+=3;s.diario.push(`${s.idade} anos: vitória no dérbi ${u[0]} ${u[2]}-${u[3]} ${u[1]}.`)}}
- if(s.idade<=17&&s.feitos<3&&!s.quiz&&s.jor>=Math.floor(n*[.2,.5,.8][s.feitos])){s.feitos++;const b=[...QUIZ].sort(()=>Math.random()-.5).slice(0,5);s.quiz={i:0,ok:0,q:b.map(q=>({p:q[0],c:q[1],o:q.slice(1).sort(()=>Math.random()-.5)}))}}
+ if(s.idade<=17&&s.feitos<3&&!s.quiz&&!s.quizResultado&&s.jor>=Math.floor(n*[.2,.5,.8][s.feitos])){s.feitos++;let usadas=s.quizUsadas||[];let disponiveis=QUIZ.map((q,i)=>({q,i})).filter(x=>!usadas.includes(x.i));if(disponiveis.length<5){usadas=[];disponiveis=QUIZ.map((q,i)=>({q,i}))}const escolhidas=disponiveis.sort(()=>Math.random()-.5).slice(0,5);s.quizUsadas=usadas.concat(escolhidas.map(x=>x.i));s.quiz={i:0,ok:0,q:escolhidas.map(x=>({p:x.q[0],c:x.q[1],r:null,o:x.q.slice(1).sort(()=>Math.random()-.5)}))}}
  if(!s.evento&&r(100)<20)s.evento=r(EVENTOS.length);
  if(s.jor==Math.floor(n/2)&&s.idade>=9&&!s.acordo&&s.g+s.mvp>2&&r(100)<35){const c=lig(),m=clubesAF(s.af).filter(t=>t!=s.clube&&ovr(t,c)>ovr(s.clube,c));if(m.length)s.convite=m[r(m.length)]}
 }
@@ -653,7 +653,8 @@ function fimFase3(ev){
 }
 function cartoesFase3(){
  fase3();
- if(s.quiz){const Q=s.quiz,q=Q.q[Q.i];card(`<b>Teste da escola ${Q.i+1}/5</b><br>${q.p}`);q.o.forEach(o=>btn(o,()=>{if(o===q.c)Q.ok++;if(++Q.i==5){const bom=Q.ok>=3;s.nota=Math.max(0,Math.min(20,s.nota+(bom?2:-3)));s.msg=`Acertaste ${Q.ok}/5. `+(bom?"Os teus pais estão contentes.":"Nota baixa: perdes confiança do mister.");if(!bom)s.conf=Math.max(0,s.conf-8);s.quiz=null}go()}))}
+ if(s.quizResultado){const R=s.quizResultado;card(`<b>Resultado do quiz</b><div style="font-size:26px;font-weight:800;margin:8px 0">${R.score}/5</div><b>Nota: ${R.score.toFixed(1).replace(".",",")}/5</b><hr>`);R.q.forEach((q,i)=>card(`<b>${i+1}. ${esc(q.p)}</b><br>${q.r===q.c?'<span style="color:#16834a;font-weight:700">✓ Certa</span>':'<span style="color:#c0392b;font-weight:700">✗ Errada</span>'}<br>A tua resposta: <b>${esc(q.r||"Sem resposta")}</b><br>Resposta certa: <b>${esc(q.c)}</b>`));btn("Continuar",()=>{s.quizResultado=null;go()},true);return}
+ if(s.quiz){const Q=s.quiz,q=Q.q[Q.i];card(`<b>Quiz ${Q.i+1}/5</b><br>${q.p}<br><small>1 ponto por resposta certa · resultado no final</small>`);q.o.forEach(o=>btn(o,()=>{q.r=o;if(o===q.c)Q.ok++;if(++Q.i==5){const bom=Q.ok>=3;s.quizResultado={score:Q.ok,q:Q.q.map(x=>({p:x.p,r:x.r,c:x.c}))};s.nota=Math.max(0,Math.min(20,s.nota+(bom?2:-3)));s.msg=`Quiz concluído: ${Q.ok}/5 pontos.`;if(!bom)s.conf=Math.max(0,s.conf-8);s.quiz=null}go()}))}
  if(s.evento!==null){const e=EVENTOS[s.evento];card(e[0]);e.slice(1).forEach(([t,f])=>btn(t,()=>{for(const k in f)s[k]=Math.max(0,Math.min(k=="nota"?20:k=="fama"?999:100,s[k]+f[k]));s.evento=null;go()}))}
  if(s.convite){card("Convite do "+esc(s.convite)+" para a próxima época.");btn("Aceitar",()=>{s.acordo=s.convite;s.convite=null;s.msg="Acordo fechado: mudas no fim da época.";go()},true);btn("Recusar",()=>{s.convite=null;go()})}
  if(s.idade>=16&&!s.ag){card("Escolhe um empresário (comissão sobre o salário)");AGENTES.forEach((a,i)=>btn(`${a[0]} (${a[1]}%)`,()=>{s.ag=i+1;go()}))}
@@ -1281,7 +1282,7 @@ function ver() {
   const j = s.fase === "j";
   if (j) s.cal = gerarCalendario();
 
-  let html = `<b style="font-size:18px">${esc(s.n)}</b> · ${s.pos}<br>
+  let html = `<b style="font-size:18px">${esc(s.n)}</b> · ${s.pos} <span class="badge">v0.3.0 · 30/12/2026</span><br>
     <span class="badge">${esc(s.clube)}</span> <span class="badge">${s.af}</span><br>`;
   if (j) {
     html += `${s.idade} anos · ${altura()} cm · ${escalao(s.idade)} · ${fut(s.idade)}v${fut(s.idade)}<br>
@@ -1420,7 +1421,7 @@ function ver() {
 }
 
 function inicio() {
-  m.innerHTML = `<div class="c">
+  m.innerHTML = `<div class="c"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><b>Do pelado ao topo</b><span class="badge">v0.3.0 · 30/12/2026</span></div><div style="font-size:12px;color:var(--muted);margin-bottom:10px">Atualização: quizzes com mais variedade e correção final.</div>
     <label>Nome<input id="n" maxlength="24" placeholder="O teu nome de craque"></label>
     <label>Posição<select id="p">${opts(["Pivô","Ala","Fixo","Guarda-redes"])}</select></label>
     <label>Altura em adulto (cm)<input id="h" type="number" min="155" max="205" value="178"></label>
