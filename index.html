@@ -425,7 +425,7 @@ button.sec{background:transparent;color:#c7d2fe;border-color:#39487c}
 </head>
 <body>
 <header>
-  <h1>Do pelado ao topo</h1>
+  <h1>Do pelado ao topo</h1><small>Versão 2.0 · 30/12/2026</small>
   <div class="subtitle">Carreira de futebol · Portugal</div>
 </header>
 <main id="m"></main>
@@ -646,7 +646,7 @@ function gala(idade){
 }
 function fimFase3(ev){
  fase3();gala(s.idade);if(s.idade<=17)s.pend=Math.max(0,3-s.feitos);s.feitos=0;s.quiz=null;sobeDesce();
- if(s.acordo){s.clube=s.acordo;s.acordo=null;ev.push("Mudaste para o "+s.clube+".")}s.convite=null;
+ if(s.acordo){s.contrato=2+r(4);s.clube=s.acordo;s.acordo=null;ev.push("Mudaste para o "+s.clube+".")}s.convite=null;
  const R=s.rival;R.q=Math.min(95,R.q+(s.idade<28?r(6):-r(3)));R.g+=r(12);
  if(s.ag){s.d-=Math.round((s.sal||0)*AGENTES[s.ag-1][1]/100)}
 }
@@ -1114,6 +1114,7 @@ function fim() {
   }
 
   s.diario.push(`${i} anos, ${s.clube}: ${pos}.º lugar. ${ev.filter(x=>!x.startsWith("Recebeste")).join(" ")}`);
+  pagaMarcas(ev);
   fimFase3(ev);
   s.idade++; s.jor = 0; s.res = [];
   s.ep = { g: 0, a: 0, mvp: 0, tr: 0, am: 0, vm: 0 };
@@ -1122,7 +1123,7 @@ function fim() {
 
   if (s.niv > 0 && s.q < MIN[s.niv] - 7) {
     s.niv--; s.clube = NAC[s.niv] ? NAC[s.niv][r(NAC[s.niv].length)] : s.casa || AF[s.af].split(",")[0]; s.sal = SAL[s.niv];
-    ev.push("Desceste de nível.");
+    s.contrato=0; ev.push("Desceste de nível.");
   }
   if (s.grande && s.idade < 18 && s.q < 12 + 3.2 * (s.idade - 6)) {
     s.clube = s.casa; s.grande = 0; ev.push("Foste dispensado e voltaste ao " + s.casa + ".");
@@ -1134,6 +1135,7 @@ function fim() {
     ev.push("Primeiro contrato de sénior: " + s.clube + ".");
   }
 
+  s.contrato=Math.max(0,(s.contrato||0)-1);
   s.teste = null;
   const bom = s.idade < 18
     ? s.idade >= 9 && s.q >= 12 + 3.5 * (s.idade - 6) && e.mvp >= 2
@@ -1146,14 +1148,11 @@ function fim() {
   if (s.idade >= 18) {
     if (!s.sal) s.sal = SAL[0];
     let n = s.niv < 5 && s.q >= MIN[s.niv + 1] && r(100) < 68 ? s.niv + 1 : r(100) < 28 ? s.niv : null;
-    if (n !== null) {
-      s.prop = { n, v: Math.round(SAL[n] * (0.75 + Math.random() * 0.5)) };
+    if (n !== null && (!(s.contrato>0) || n > s.niv)) {
+      s.prop = { n, v: Math.round(SAL[n] * (0.75 + Math.random() * 0.5)), anos: 1 + r(5), transf: s.contrato>0 };
       s.animProp = true;
     }
-    if (s.fama >= 12 && r(100) < 55) {
-      s.ad = { m: PUB[Math.min(PUB.length - 1, Math.floor(s.fama / 18))], v: s.fama * (180 + r(320)), anos: 2 };
-      s.animProp = true;
-    }
+    novasMarcas();
   }
 
   s.msg += "<br><br><b>Fim de época.</b> " + ev.join(" ");
@@ -1271,14 +1270,15 @@ function ver() {
     btn("🏆 Competições",()=>competicoes(0),false,"sec")}
   if(j)cartoesFase3();
   if(s.fase=="fim")btn("Terminar o jogo",()=>{m.innerHTML="";card(`<b>Fim de carreira</b><br>${esc(s.n)}: ${s.j} jogos, ${s.g} golos, ${s.t} títulos.<br>Pontuação: ${s.g*2+s.t*50+s.mvp*5+s.fama}`);btn("Voltar",ver)},true);
+  if(j)cartoesContratos();
   card("<b>Diário</b><br>"+(s.diario.slice(-8).reverse().map(esc).join("<br>")||"Ainda em branco"));
   btn("💾 Guardar e exportar",dados,false,"sec");
   if (j) {
-    if (s.prop && !s.jor) proposta(s.prop, "Proposta de clube · " + NIV[s.prop.n], () => {
+    if (s.prop && !s.jor) proposta(s.prop, (s.prop.transf ? "Transferência (" + eur(valorM()) + ") · " : "Proposta de clube · ") + NIV[s.prop.n] + " · " + (s.prop.anos||1) + " ano(s)", () => {
       if (s.prop.n != s.niv) {
         s.clube = NAC[s.prop.n][r(NAC[s.prop.n].length)];
       }
-      s.niv = s.prop.n; s.sal = s.prop.v; s.prop = null;
+      s.niv = s.prop.n; s.sal = s.prop.v; s.contrato = s.prop.anos || 1; s.prop = null;
       s.msg = "Contrato assinado com sucesso!";
     });
     if (s.ad) proposta(s.ad, "Publicidade · " + s.ad.m, () => {
@@ -1329,7 +1329,7 @@ function ver() {
     ops.forEach((t, i) => btn(t, () => gerir(i)));
   }
 
-  if (j && !s.jor && s.idade <= 14) {
+  if (j && !s.jor && s.idade <= 14 && !s.grande && !(s.contrato>0)) {
     m.insertAdjacentHTML("beforeend", `<label>Mudar de clube (até aos 14, no início da época)<select id="mc"><option value="">Ficar no ${esc(s.clube)}</option>${opts(clubesAF(s.af).filter(c=>c!==s.clube&&!GRANDES.includes(c)&&c!=="Vitória de Setúbal"))}</select></label>`);
     $("mc").onchange = e => { if (!e.target.value) return; s.clube = e.target.value; s.grande = 0; s.msg = "Agora jogas no " + esc(s.clube) + "."; s.diario.push(`${s.idade} anos: mudança para o ${s.clube}.`); go(); };
   }
@@ -1341,7 +1341,7 @@ function ver() {
       if (r(100) < chance) {
         if (s.idade < 18) { s.casa = s.casa || s.clube; s.grande = 1; }
         else { s.niv = 4; s.sal = SAL[4]; s.prop = null; }
-        s.clube = c; s.fama += 6;
+        s.clube = c; s.contrato = 1 + r(5); s.fama += 6;
         s.msg = "Passaste nos testes! És jogador do " + c + ".";
         s.animPremio = true; s.cal = gerarCalendario();
       } else s.msg = "Não ficaste desta vez. Continua a trabalhar.";
@@ -1359,6 +1359,26 @@ function ver() {
   }, false, "sec");
 }
 
+const valorM=()=>s.idade<16?0:Math.round(5000*Math.pow(1.17,s.q-40)*(s.idade<=23?1.3:s.idade<=29?1:s.idade<=32?.6:.3)/1000)*1000;
+const MARCAS=["Café da Vila","Talho Central","Água Serrana","Bolt Sport","Nova Telecom","Aurum Relógios","Energia Verde","Banco Atlântico","Padaria Central","Gelados do Sado"];
+const OBJ={g:"golos",a:"assistências",mvp:"prémios MVP",pub:"ações de publicidade"};
+function novasMarcas(){
+ s.ofertas=[];if(s.idade<18||s.fama<6)return;const livres=MARCAS.filter(x=>!(s.spon||[]).some(c=>c.m==x)).sort(()=>Math.random()-.5);
+ for(let i=0;i<Math.min(3,1+r(3));i++){const tipo=["g","a","mvp","pub"][s.p==="Avançado"?r(4):s.p==="Médio"?1+r(3):2+r(2)];
+  s.ofertas.push({m:livres[i],v:12*Math.round(Math.min(2500,40+s.fama*6+r(s.fama*4))),anos:1+r(3),tipo,n:tipo=="pub"?2+r(2):tipo=="g"?4+r(7):2+r(5)})}
+}
+function pagaMarcas(ev){
+ let total=0;s.spon=(s.spon||[]).filter(c=>{const feito=c.tipo=="pub"?c.feitas||0:s.ep[c.tipo]||0;c.feitas=0;total+=c.v;
+  if(feito>=c.n){total+=Math.round(c.v/4);ev.push(c.m+": objetivo cumprido, com prémio.");return--c.anos>0}
+  ev.push(c.m+" cancelou: objetivo falhado.");return false});
+ if(total){s.d+=Math.round(total*.75);ev.push("Publicidade: "+eur(Math.round(total*.75))+" líquidos.")}
+}
+function cartoesContratos(){
+ s.spon=s.spon||[];s.ofertas=s.ofertas||[];
+ s.ofertas.forEach((o,i)=>{if(s.spon.length>=3)return;proposta(o,`Marca · ${o.m} (${o.anos} ano(s), ${eur(Math.round(o.v/12))}/mês, objetivo: ${o.n} ${OBJ[o.tipo]} por época)`,()=>{s.spon.push(o);s.ofertas=s.ofertas.filter(x=>x!==o);s.msg="Acordo com "+o.m+" assinado."})});
+ if(s.spon.some(c=>c.tipo=="pub"&&(c.feitas||0)<c.n))btn("📸 Fazer ação de publicidade (-10 energia)",()=>{const c=s.spon.find(c=>c.tipo=="pub"&&(c.feitas||0)<c.n);c.feitas=(c.feitas||0)+1;s.st=Math.max(0,s.st-10);s.msg="Sessão feita para "+c.m+".";go()});
+ card(`<b>Mercado</b><br>Valor de mercado: ${s.idade<16?"a partir dos 16":eur(valorM())}<br>Contrato: ${s.contrato>0?s.contrato+" época(s)":"livre"}<br>${s.spon.map(c=>`${esc(c.m)}: ${c.anos} ano(s), ${c.tipo=="pub"?c.feitas||0:s.ep[c.tipo]||0}/${c.n} ${OBJ[c.tipo]}`).join("<br>")||"Sem marcas"}`);
+}
 function inicio() {
   m.innerHTML = `<div class="c">
     <label>Nome<input id="n" maxlength="24" placeholder="O teu nome de craque"></label>
@@ -1448,7 +1468,7 @@ ver=function(){
  kids.forEach((el,i)=>{const t=el.textContent||"",sel=el.querySelector&&el.querySelector("#f");
   if(/Competições|^Loja|Descansar do treino/.test(t)&&el.tagName=="BUTTON"){el.remove();return}
   if(/Ir ao treino/.test(t)&&el.tagName=="BUTTON")el.textContent="⚽ Jogar o jogo";
-  const grupo=i==0?"*":sel?"Treino":/^(Classificação|Última jornada)/.test(t)?"x":/^(Diário|Os meus bens)|Guardar e exportar|Apagar/.test(t)?"Mais":"Jogo";
+  const grupo=i==0?"*":sel?"Treino":/^(Classificação|Última jornada)/.test(t)?"x":/^(Diário|Os meus bens|Mercado)|Guardar e exportar|Apagar/.test(t)?"Mais":"Jogo";
   if(grupo!="*"&&grupo!=aba)el.style.display="none"});
  if(aba=="Treino")treinoUI();
  nav(aba);
