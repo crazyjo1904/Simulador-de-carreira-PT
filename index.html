@@ -428,7 +428,7 @@ button:active{transform:translateY(4px) scale(.96);box-shadow:0 0 0 #0007;filter
 </head>
 <body>
 <header>
-  <h1>Do pelado ao topo</h1><small>Versão 2.2 · 30/12/2026</small>
+  <h1>Do pelado ao topo</h1><small>Versão 2.3 · 31/12/2026</small>
   <div class="subtitle">Carreira de futebol · Portugal</div>
 </header>
 <main id="m"></main>
@@ -1074,7 +1074,7 @@ function iniciarLive(treina) {
   $("live-skip").onclick = () => { liveState.skip = true; };
   const sk=$("live-skip");let vb=$("live-vel");
   if(!vb||!vb.isConnected){vb=document.createElement("button");vb.id="live-vel";vb.style.cssText="max-width:200px;margin:0 auto 8px;background:#22d3ee;color:#06121f;border:0";if(sk.before)sk.before(vb)}
-  let tb=$("live-tat");if(!tb||!tb.isConnected){tb=document.createElement("div");tb.id="live-tat";tb.style.cssText="display:flex;gap:6px;max-width:420px;margin:0 auto 8px";if(sk.before)sk.before(tb)
+  let tb=$("live-tat");if(!tb||!tb.isConnected){tb=document.createElement("div");tb.id="live-tat";tb.style.cssText="display:flex;gap:6px;max-width:420px;margin:0 auto 8px";if(sk.before)sk.before(tb);
    [["ment",["🛡️ Defensiva","⚖️ Média","⚔️ Ofensiva"]],["ritmo",["🐢 Ritmo baixo","🚶 Ritmo médio","🏃 Ritmo alto"]]].forEach(([k,n])=>{const b=document.createElement("button");b.style.cssText="margin:0;font-size:13px;padding:8px 2px";b.textContent=n[s[k]??1];b.onclick=()=>{s[k]=((s[k]??1)+1)%3;b.textContent=n[s[k]];save()};tb.appendChild(b)})}
   const rotulo=()=>vb.textContent=`Velocidade ${s.vel||1}x`;rotulo();
   vb.onclick=()=>{s.vel={1:2,2:4,4:8}[s.vel||1]||1;rotulo();save()};
@@ -1421,7 +1421,7 @@ function marcar(g,f){const n=(m.children||[]).length;f();[...(m.children||[])].s
 function abaGala(){card(`<div style="text-align:center;font-size:48px">🏆</div><b>Galas</b><br>${(s.galas||[]).slice().reverse().map(g=>`${g.i} anos · ${g.c}: <b>${esc(g.v)}</b><br><small>Nomeados: ${g.n.map(esc).join(", ")}</small>`).join("<br>")||"A primeira gala é no fim da época."}`)}
 function inicio() {
   m.innerHTML = `<div class="c">
-    <p><b>Versão 2.2 · 30/12/2026</b></p>
+    <p><b>Versão 2.3 · 31/12/2026</b></p>
     <label>Nome<input id="n" maxlength="24" placeholder="O teu nome de craque"></label>
     <label>Posição<select id="p">${opts(["Pivô","Ala","Fixo","Guarda-redes"])}</select></label>
     <label>Altura em adulto (cm)<input id="h" type="number" min="155" max="205" value="178"></label>
